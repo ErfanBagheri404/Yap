@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">منسوخ</string>
+    <string name="action_save">محفوظ کریں</string>
+    <string name="action_retry">دوبارہ کوشش کریں</string>
+    <string name="action_send">بھیجیں</string>
+    <string name="action_done">مکمل</string>
+
+    <string name="auth_login_title">خوش آمدید</string>
+    <string name="auth_register_title">اکاؤنٹ بنائیں</string>
+    <string name="auth_subtitle">اپنے صارف نام اور پاس ورڈ سے سائن ان کریں</string>
+    <string name="field_username">صارف نام</string>
+    <string name="field_password">پاس ورڈ</string>
+    <string name="field_display_name">ظاہری نام</string>
+    <string name="hint_username">مثلاً ali_92</string>
+    <string name="hint_password">کم از کم 8 حروف</string>
+    <string name="hint_display_name">وہ نام جو دوسروں کو نظر آئے گا</string>
+    <string name="action_login">لاگ ان</string>
+    <string name="action_register">سائن اپ</string>
+    <string name="action_create_account">اکاؤنٹ بنائیں</string>
+    <string name="action_have_account">پہلے سے اکاؤنٹ ہے؟ لاگ ان کریں</string>
+
+    <string name="error_invalid_username">3–20 حروف استعمال کریں: a–z, 0–9 یا _</string>
+    <string name="error_short_password">پاس ورڈ کم از کم 8 حروف کا ہونا ضروری ہے</string>
+    <string name="error_network">سرور تک نہیں پہنچ سکتے۔ اپنا کنکشن چیک کریں۔</string>
+    <string name="error_credentials">غلط صارف نام یا پاس ورڈ</string>
+    <string name="error_username_taken">یہ صارف نام لیا جا چکا ہے</string>
+    <string name="error_generic">کچھ غلط ہو گیا</string>
+    <string name="error_user_not_found">اس صارف نام کا کوئی صارف موجود نہیں</string>
+    <string name="error_missing_fields">ہر خانہ بھریں</string>
+
+    <string name="chats_title">گفتگوییں</string>
+    <string name="settings_title">ترتیبات</string>
+    <string name="action_search">تلاش کریں</string>
+    <string name="new_chat_title">نئی گفتگو</string>
+    <string name="search_username_hint">صارف نام سے تلاش کریں</string>
+    <string name="search_empty">کوئی نہیں ملا</string>
+    <string name="chats_empty_title">ابھی کوئی گفتگو نہیں</string>
+    <string name="chats_empty_body">کسی کو صارف نام سے تلاش کریں اور پہلا پیغام بھیجیں۔</string>
+    <string name="btn_message">پیغام</string>
+
+    <string name="thread_typing">لکھ رہا ہے…</string>
+    <string name="thread_online">آن لائن</string>
+    <string name="thread_offline">آف لائن</string>
+    <string name="msg_hint">پیغام…</string>
+    <string name="msg_sending">بھیجا جا رہا ہے…</string>
+    <string name="msg_failed">نہیں بھیجا گیا</string>
+    <string name="today">آج</string>
+    <string name="yesterday">کل</string>
+    <string name="you">آپ</string>
+    <string name="cd_unread">بغیر پڑھے پیغامات</string>
+
+    <string name="profile_title">پروفائل</string>
+    <string name="profile_member_since">رکن %1$s سے</string>
+    <string name="profile_edit">پروفائل میں ترمیم کریں</string>
+    <string name="profile_logout">لاگ آؤٹ</string>
+
+    <string name="settings_appearance">ظاہری شکل</string>
+    <string name="settings_theme">تھیم</string>
+    <string name="theme_system">سسٹم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تاریک</string>
+    <string name="settings_dynamic_color">متحرک رنگ</string>
+    <string name="settings_dynamic_color_desc">اپنی وال پیپر سے رنگ لیں</string>
+    <string name="settings_language">زبان</string>
+    <string name="language_system">سسٹم طے شدہ</string>
+    <string name="settings_account">اکاؤنٹ</string>
+    <string name="settings_change_password">پاس ورڈ تبدیل کریں</string>
+    <string name="settings_about">متعلق</string>
+    <string name="settings_version">ورژن %1$s</string>
+    <string name="password_current">موجودہ پاس ورڈ</string>
+    <string name="password_new">نیا پاس ورڈ</string>
+    <string name="password_changed">پاس ورڈ تبدیل ہو گیا</string>
+    <string name="auth_error">سائن اِن نہیں ہو سکا۔ اپنی معلومات چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="verify_sent">تصدیقی ای میل بھیج دی گئی ہے۔ اپنا اِن باکس چیک کریں۔</string>
+    <string name="profile_saved">پروفائل محفوظ ہو گئی</string>
+    <string name="save_failed">محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="avatar_changed">تصویر اپ ڈیٹ ہو گئی</string>
+    <string name="avatar_failed">تصویر اپ ڈیٹ نہیں ہو سکی</string>
+    <string name="password_failed">پاس ورڈ تبدیل نہیں ہو سکا</string>
+    <string name="api_omitted_sources">کچھ فولڈرز میں ایسی اشیاء تھیں جو ابھی Yap میں نہیں ہیں۔ انہیں چھوڑ دیا گیا۔</string>
+</resources>

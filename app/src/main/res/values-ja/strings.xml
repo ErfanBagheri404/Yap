@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_send">送信</string>
+    <string name="action_done">完了</string>
+
+    <string name="auth_login_title">ようこそ</string>
+    <string name="auth_register_title">アカウントを作成</string>
+    <string name="auth_subtitle">ユーザー名とパスワードでログイン</string>
+    <string name="field_username">ユーザー名</string>
+    <string name="field_password">パスワード</string>
+    <string name="field_display_name">表示名</string>
+    <string name="hint_username">例: ali_92</string>
+    <string name="hint_password">8文字以上</string>
+    <string name="hint_display_name">他の人に表示される名前</string>
+    <string name="action_login">ログイン</string>
+    <string name="action_register">サインアップ</string>
+    <string name="action_create_account">アカウントを作成</string>
+    <string name="action_have_account">すでにアカウントをお持ちですか？ ログイン</string>
+
+    <string name="error_invalid_username">3〜20文字で、a〜z、0〜9、_が使えます</string>
+    <string name="error_short_password">パスワードは8文字以上にしてください</string>
+    <string name="error_network">サーバーに接続できません。通信環境をご確認ください。</string>
+    <string name="error_credentials">ユーザー名かパスワードが違います</string>
+    <string name="error_username_taken">このユーザー名は既に使われています</string>
+    <string name="error_generic">何らかのエラーが発生しました</string>
+    <string name="error_user_not_found">該当するユーザーが見つかりません</string>
+    <string name="error_missing_fields">すべての項目を入力してください</string>
+
+    <string name="chats_title">チャット</string>
+    <string name="settings_title">設定</string>
+    <string name="action_search">検索</string>
+    <string name="new_chat_title">新しいチャット</string>
+    <string name="search_username_hint">ユーザー名で検索</string>
+    <string name="search_empty">見つかりませんでした</string>
+    <string name="chats_empty_title">まだチャットがありません</string>
+    <string name="chats_empty_body">ユーザー名で相手を見つけて、最初のメッセージを送ってみましょう。</string>
+    <string name="btn_message">メッセージ</string>
+
+    <string name="thread_typing">入力中…</string>
+    <string name="thread_online">オンライン</string>
+    <string name="thread_offline">オフライン</string>
+    <string name="msg_hint">メッセージを入力…</string>
+    <string name="msg_sending">送信中…</string>
+    <string name="msg_failed">送信できませんでした</string>
+    <string name="today">今日</string>
+    <string name="yesterday">昨日</string>
+    <string name="you">あなた</string>
+    <string name="cd_unread">未読メッセージ</string>
+
+    <string name="profile_title">プロフィール</string>
+    <string name="profile_member_since">%1$s から利用中</string>
+    <string name="profile_edit">プロフィールを編集</string>
+    <string name="profile_logout">ログアウト</string>
+
+    <string name="settings_appearance">外観</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="settings_dynamic_color">ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">壁紙の色に合わせる</string>
+    <string name="settings_language">言語</string>
+    <string name="language_system">システムの設定に合わせる</string>
+    <string name="settings_account">アカウント</string>
+    <string name="settings_change_password">パスワードを変更</string>
+    <string name="settings_about">このアプリについて</string>
+    <string name="settings_version">バージョン %1$s</string>
+    <string name="password_current">現在のパスワード</string>
+    <string name="password_new">新しいパスワード</string>
+    <string name="password_changed">パスワードを変更しました</string>
+    <string name="auth_error">サインインできませんでした。情報を確認してもう一度お試しください。</string>
+    <string name="verify_sent">確認メールを送信しました。受信トレイをご確認ください。</string>
+    <string name="profile_saved">プロフィールを保存しました</string>
+    <string name="save_failed">保存できませんでした。もう一度お試しください</string>
+    <string name="avatar_changed">写真を更新しました</string>
+    <string name="avatar_failed">写真を更新できませんでした</string>
+    <string name="password_failed">パスワードを変更できませんでした</string>
+    <string name="api_omitted_sources">一部のフォルダーにYapにまだない項目がありました。スキップしました。</string>
+</resources>

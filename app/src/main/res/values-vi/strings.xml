@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">Hủy</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_send">Gửi</string>
+    <string name="action_done">Xong</string>
+
+    <string name="auth_login_title">Chào mừng trở lại</string>
+    <string name="auth_register_title">Tạo tài khoản</string>
+    <string name="auth_subtitle">Đăng nhập bằng tên người dùng và mật khẩu của bạn</string>
+    <string name="field_username">Tên người dùng</string>
+    <string name="field_password">Mật khẩu</string>
+    <string name="field_display_name">Tên hiển thị</string>
+    <string name="hint_username">ví dụ: ali_92</string>
+    <string name="hint_password">Tối thiểu 8 ký tự</string>
+    <string name="hint_display_name">Tên mà người khác sẽ thấy</string>
+    <string name="action_login">Đăng nhập</string>
+    <string name="action_register">Đăng ký</string>
+    <string name="action_create_account">Tạo tài khoản</string>
+    <string name="action_have_account">Đã có tài khoản? Đăng nhập</string>
+
+    <string name="error_invalid_username">Dùng 3–20 ký tự: a–z, 0–9 hoặc _</string>
+    <string name="error_short_password">Mật khẩu phải có ít nhất 8 ký tự</string>
+    <string name="error_network">Không thể kết nối máy chủ. Kiểm tra kết nối của bạn.</string>
+    <string name="error_credentials">Sai tên người dùng hoặc mật khẩu</string>
+    <string name="error_username_taken">Tên người dùng này đã được sử dụng</string>
+    <string name="error_generic">Đã xảy ra lỗi</string>
+    <string name="error_user_not_found">Không có người dùng nào có tên đó</string>
+    <string name="error_missing_fields">Điền vào mọi trường</string>
+
+    <string name="chats_title">Trò chuyện</string>
+    <string name="settings_title">Cài đặt</string>
+    <string name="action_search">Tìm kiếm</string>
+    <string name="new_chat_title">Trò chuyện mới</string>
+    <string name="search_username_hint">Tìm theo tên người dùng</string>
+    <string name="search_empty">Không tìm thấy ai</string>
+    <string name="chats_empty_title">Chưa có cuộc trò chuyện</string>
+    <string name="chats_empty_body">Tìm ai đó theo tên người dùng và gửi tin nhắn đầu tiên.</string>
+    <string name="btn_message">Tin nhắn</string>
+
+    <string name="thread_typing">đang gõ…</string>
+    <string name="thread_online">đang hoạt động</string>
+    <string name="thread_offline">không hoạt động</string>
+    <string name="msg_hint">Tin nhắn…</string>
+    <string name="msg_sending">Đang gửi…</string>
+    <string name="msg_failed">Chưa gửi</string>
+    <string name="today">Hôm nay</string>
+    <string name="yesterday">Hôm qua</string>
+    <string name="you">Bạn</string>
+    <string name="cd_unread">Tin nhắn chưa đọc</string>
+
+    <string name="profile_title">Hồ sơ</string>
+    <string name="profile_member_since">Thành viên từ %1$s</string>
+    <string name="profile_edit">Chỉnh sửa hồ sơ</string>
+    <string name="profile_logout">Đăng xuất</string>
+
+    <string name="settings_appearance">Giao diện</string>
+    <string name="settings_theme">Chủ đề</string>
+    <string name="theme_system">Hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="settings_dynamic_color">Màu động</string>
+    <string name="settings_dynamic_color_desc">Lấy màu từ hình nền của bạn</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="language_system">Mặc định của hệ thống</string>
+    <string name="settings_account">Tài khoản</string>
+    <string name="settings_change_password">Đổi mật khẩu</string>
+    <string name="settings_about">Giới thiệu</string>
+    <string name="settings_version">Phiên bản %1$s</string>
+    <string name="password_current">Mật khẩu hiện tại</string>
+    <string name="password_new">Mật khẩu mới</string>
+    <string name="password_changed">Đã đổi mật khẩu</string>
+    <string name="auth_error">Không thể đăng nhập. Kiểm tra thông tin và thử lại.</string>
+    <string name="verify_sent">Đã gửi email xác minh. Kiểm tra hộp thư của bạn.</string>
+    <string name="profile_saved">Đã lưu hồ sơ</string>
+    <string name="save_failed">Không thể lưu. Thử lại</string>
+    <string name="avatar_changed">Đã cập nhật ảnh</string>
+    <string name="avatar_failed">Không thể cập nhật ảnh</string>
+    <string name="password_failed">Không thể đổi mật khẩu</string>
+    <string name="api_omitted_sources">Một số thư mục có mục chưa có trong Yap. Chúng đã được bỏ qua.</string>
+</resources>

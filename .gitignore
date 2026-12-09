@@ -1,0 +1,35 @@
+# Gradle / Android
+.gradle/
+.kotlin/
+build/
+app/build/
+app/.cxx/
+local.properties
+captures/
+*.iml
+.idea/
+
+# Local runtime data
+*.db
+*.db-shm
+*.db-wal
+tmp-*
+*.log
+server/node_modules/
+server/.wrangler*/
+.env
+.env.*
+
+# Signing material
+*.jks
+*.keystore
+keystore.properties
+
+# Design/QA artifacts (keep one README screenshot)
+screenshots/*
+!screenshots/current.png
+landing/qa/
+docs/shots/
+
+.DS_Store
+Thumbs.db

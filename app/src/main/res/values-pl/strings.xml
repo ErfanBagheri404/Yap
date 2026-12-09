@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_save">Zapisz</string>
+    <string name="action_retry">Spróbuj ponownie</string>
+    <string name="action_send">Wyślij</string>
+    <string name="action_done">Gotowe</string>
+
+    <string name="auth_login_title">Witaj ponownie</string>
+    <string name="auth_register_title">Utwórz konto</string>
+    <string name="auth_subtitle">Zaloguj się za pomocą nazwy użytkownika i hasła</string>
+    <string name="field_username">Nazwa użytkownika</string>
+    <string name="field_password">Hasło</string>
+    <string name="field_display_name">Nazwa wyświetlana</string>
+    <string name="hint_username">np. ali_92</string>
+    <string name="hint_password">Co najmniej 8 znaków</string>
+    <string name="hint_display_name">Inni zobaczą tę nazwę</string>
+    <string name="action_login">Zaloguj się</string>
+    <string name="action_register">Zarejestruj się</string>
+    <string name="action_create_account">Utwórz konto</string>
+    <string name="action_have_account">Masz już konto? Zaloguj się</string>
+
+    <string name="error_invalid_username">Użyj 3–20 znaków: a–z, 0–9 lub _</string>
+    <string name="error_short_password">Hasło musi mieć co najmniej 8 znaków</string>
+    <string name="error_network">Nie można połączyć się z serwerem. Sprawdź połączenie.</string>
+    <string name="error_credentials">Nieprawidłowa nazwa użytkownika lub hasło</string>
+    <string name="error_username_taken">Ta nazwa użytkownika jest zajęta</string>
+    <string name="error_generic">Coś poszło nie tak</string>
+    <string name="error_user_not_found">Brak użytkownika o tej nazwie</string>
+    <string name="error_missing_fields">Wypełnij wszystkie pola</string>
+
+    <string name="chats_title">Czaty</string>
+    <string name="settings_title">Ustawienia</string>
+    <string name="action_search">Szukaj</string>
+    <string name="new_chat_title">Nowy czat</string>
+    <string name="search_username_hint">Szukaj po nazwie użytkownika</string>
+    <string name="search_empty">Nic nie znaleziono</string>
+    <string name="chats_empty_title">Brak czatów</string>
+    <string name="chats_empty_body">Znajdź kogoś po nazwie użytkownika i wyślij pierwszą wiadomość.</string>
+    <string name="btn_message">Wiadomość</string>
+
+    <string name="thread_typing">pisze…</string>
+    <string name="thread_online">online</string>
+    <string name="thread_offline">offline</string>
+    <string name="msg_hint">Wiadomość…</string>
+    <string name="msg_sending">Wysyłanie…</string>
+    <string name="msg_failed">Nie wysłano</string>
+    <string name="today">Dzisiaj</string>
+    <string name="yesterday">Wczoraj</string>
+    <string name="you">Ty</string>
+    <string name="cd_unread">Nieprzeczytane wiadomości</string>
+
+    <string name="profile_title">Profil</string>
+    <string name="profile_member_since">Członek od %1$s</string>
+    <string name="profile_edit">Edytuj profil</string>
+    <string name="profile_logout">Wyloguj się</string>
+
+    <string name="settings_appearance">Wygląd</string>
+    <string name="settings_theme">Motyw</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="settings_dynamic_color">Dynamiczne kolory</string>
+    <string name="settings_dynamic_color_desc">Pobiera kolory z tapety</string>
+    <string name="settings_language">Język</string>
+    <string name="language_system">Domyślny systemowy</string>
+    <string name="settings_account">Konto</string>
+    <string name="settings_change_password">Zmień hasło</string>
+    <string name="settings_about">Informacje</string>
+    <string name="settings_version">Wersja %1$s</string>
+    <string name="password_current">Bieżące hasło</string>
+    <string name="password_new">Nowe hasło</string>
+    <string name="password_changed">Hasło zmienione</string>
+    <string name="auth_error">Nie udało się zalogować. Sprawdź dane i spróbuj ponownie.</string>
+    <string name="verify_sent">Wysłano e-mail weryfikacyjny. Sprawdź skrzynkę odbiorczą.</string>
+    <string name="profile_saved">Profil zapisany</string>
+    <string name="save_failed">Nie udało się zapisać. Spróbuj ponownie</string>
+    <string name="avatar_changed">Zdjęcie zaktualizowane</string>
+    <string name="avatar_failed">Nie udało się zaktualizować zdjęcia</string>
+    <string name="password_failed">Nie udało się zmienić hasła</string>
+    <string name="api_omitted_sources">Niektóre foldery zawierały elementy, których nie ma jeszcze w Yap. Zostały pominięte.</string>
+</resources>

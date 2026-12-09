@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+    <string name="notif_channel_messages">پیام‌ها</string>
+    <string name="notif_channel_sync">اتصال</string>
+    <string name="notif_sync_text">متصل — پیام جدید اعلان می‌شود</string>
+
+    <string name="action_cancel">لغو</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_retry">تلاش دوباره</string>
+    <string name="action_send">ارسال</string>
+    <string name="action_done">تمام</string>
+
+    <string name="auth_login_title">خوش برگشتی</string>
+    <string name="auth_register_title">ساخت حساب</string>
+    <string name="auth_register_subtitle">یک نام کاربری انتخاب کن؛ اسمت را بعداً می‌توانی اضافه کنی</string>
+    <string name="auth_subtitle">با نام کاربری و رمز عبورت وارد شو</string>
+    <string name="field_username">نام کاربری</string>
+    <string name="field_password">رمز عبور</string>
+    <string name="field_display_name">نام نمایشی</string>
+    <string name="hint_username">مثلاً ali_92</string>
+    <string name="hint_password">حداقل ۸ کاراکتر</string>
+    <string name="hint_display_name">اسمی که بقیه می‌بینند</string>
+    <string name="action_login">ورود</string>
+    <string name="action_register">ثبت‌نام</string>
+    <string name="action_create_account">حساب جدید</string>
+    <string name="action_have_account">قبلاً حساب داری؟ وارد شو</string>
+
+    <string name="error_invalid_username">۳ تا ۲۰ کاراکتر، فقط حروف کوچک انگلیسی، عدد یا _</string>
+    <string name="error_short_password">رمز عبور باید حداقل ۸ کاراکتر باشد</string>
+    <string name="error_network">به سرور وصل نشد. اینترنت را چک کن.</string>
+    <string name="error_credentials">نام کاربری یا رمز عبور اشتباه است</string>
+    <string name="error_username_taken">این نام کاربری قبلاً گرفته شده</string>
+    <string name="error_generic">مشکلی پیش آمد</string>
+    <string name="error_user_not_found">کاربری با این نام پیدا نشد</string>
+    <string name="error_missing_fields">همهٔ فیلدها را پر کن</string>
+
+    <string name="chats_title">گفتگوها</string>
+    <string name="settings_title">تنظیمات</string>
+    <string name="action_search">جست‌وجو</string>
+    <string name="new_chat_title">گفتگوی جدید</string>
+    <string name="search_username_hint">جست‌وجوی نام کاربری</string>
+    <string name="search_empty">کسی پیدا نشد</string>
+    <string name="chats_empty_title">هنوز گفتگویی نداری</string>
+    <string name="chats_empty_body">یک نام کاربری را پیدا کن و اولین پیامت را بفرست.</string>
+    <string name="btn_message">پیام</string>
+
+    <string name="thread_typing">در حال نوشتن…</string>
+    <string name="thread_online">آنلاین</string>
+    <string name="thread_offline">آفلاین</string>
+    <string name="msg_hint">پیام…</string>
+    <string name="msg_sending">در حال ارسال…</string>
+    <string name="msg_failed">ارسال نشد</string>
+    <string name="today">امروز</string>
+    <string name="yesterday">دیروز</string>
+    <string name="you">شما</string>
+    <string name="cd_unread">پیام خوانده‌نشده</string>
+
+    <string name="profile_title">پروفایل</string>
+    <string name="profile_member_since">عضو از %1$s</string>
+    <string name="profile_edit">ویرایش پروفایل</string>
+    <string name="profile_logout">خروج</string>
+
+    <string name="settings_appearance">ظاهر</string>
+    <string name="settings_theme">تم</string>
+    <string name="theme_system">سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="settings_dynamic_color">رنگ پویا</string>
+    <string name="settings_dynamic_color_desc">رنگ‌ها را از تصویر پس‌زمینه بگیر</string>
+    <string name="settings_language">زبان</string>
+    <string name="language_system">زبان سیستم</string>
+    <string name="settings_account">حساب</string>
+    <string name="settings_change_password">تغییر رمز عبور</string>
+    <string name="settings_about">درباره</string>
+    <string name="settings_version">نسخهٔ %1$s</string>
+    <string name="password_current">رمز فعلی</string>
+    <string name="password_new">رمز جدید</string>
+    <string name="password_changed">رمز عوض شد</string>
+    <string name="auth_error">ورود ممکن نشد. اطلاعاتت را بررسی و دوباره تلاش کن.</string>
+    <string name="verify_sent">ایمیل تأیید ارسال شد. صندوق ورودی را ببین.</string>
+    <string name="profile_saved">پروفایل ذخیره شد</string>
+    <string name="save_failed">ذخیره نشد. دوباره تلاش کن</string>
+    <string name="avatar_changed">عکس به‌روز شد</string>
+    <string name="avatar_failed">عکس به‌روز نشد</string>
+    <string name="password_failed">رمز عبور عوض نشد</string>
+    <string name="api_omitted_sources">بعضی پوشه‌ها مواردی داشتند که هنوز در Yap نیستند. از آن‌ها صرف‌نظر شد.</string>
+</resources>

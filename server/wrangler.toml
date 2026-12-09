@@ -1,0 +1,27 @@
+name = "yap"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Secrets (set in production with `npx wrangler secret put <NAME>`):
+#   JWT_SECRET  - required in production; code falls back to a dev-only value in wrangler dev
+#   FCM_PROJECT - optional, enables push
+#   FCM_SA      - optional, service-account JSON string, enables push
+
+[[durable_objects.bindings]]
+name = "INDEX"
+class_name = "IndexDO"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "RoomDO"
+
+[[durable_objects.bindings]]
+name = "INBOX"
+class_name = "InboxDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["IndexDO", "RoomDO", "InboxDO"]
+
+[observability]
+enabled = true

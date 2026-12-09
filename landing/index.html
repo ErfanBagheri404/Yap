@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yap — just the two of you</title>
+<meta name="description" content="Yap is a quiet, one-to-one Android messenger. No feed, no groups, no algorithm. English and Farsi, light and dark, built on Compose.">
+<meta name="theme-color" content="#F4F1EA">
+<meta property="og:title" content="Yap — just the two of you">
+<meta property="og:description" content="A quiet, one-to-one Android messenger. No feed, no groups, no algorithm.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23545454'/%3E%3Cpath d='M14 6H9a3 3 0 0 0-3 3v5M18 6h5a3 3 0 0 1 3 3v5M26 18v5a3 3 0 0 1-3 3h-5M6 18v5a3 3 0 0 0 3 3h5' fill='none' stroke='%23F5F5F5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    try {
+      var saved = localStorage.getItem('yap-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  })();
+</script>
+<style>
+/* ---------- fonts ---------- */
+@font-face{font-family:'Instrument Sans';src:url('fonts/instrument-sans-latin.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Instrument Sans';src:url('fonts/instrument-sans-latin-ext.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif-latin.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('fonts/instrument-serif-italic-latin.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('fonts/vazirmatn-arabic.woff2') format('woff2');font-style:normal;font-weight:300 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+/* ---------- tokens ---------- */
+:root{
+  --sans:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --mono:ui-monospace,'SFMono-Regular','Cascadia Mono',Menlo,Consolas,monospace;
+  --fa:'Vazirmatn','Instrument Sans',sans-serif;
+  --paper:#F4F1EA;
+  --paper-2:#EDE9E0;
+  --ink:#171613;
+  --body:#4E4A42;
+  --muted:#6D685F;
+  --line:#D7D1C3;
+  --line-strong:#B9B2A2;
+  --control:#878071;
+  --card:#E9E4D8;
+  --ease:cubic-bezier(.22,.7,.2,1);
+  --header-h:68px;
+}
+html[data-theme="dark"]{
+  --paper:#121210;
+  --paper-2:#181714;
+  --ink:#EDE9DF;
+  --body:#C3BDB0;
+  --muted:#A8A295;
+  --line:#332F29;
+  --line-strong:#6A6356;
+  --control:#756E60;
+  --card:#1D1B17;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  transition:background-color .4s var(--ease),color .4s var(--ease);
+}
+/* paper grain */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  pointer-events:none;
+  opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] body::after{opacity:.045}
+::selection{background:var(--ink);color:var(--paper)}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;top:10px;left:10px;z-index:200;transform:translateY(-160%);background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:4px;font-size:13px}
+.skip:focus{transform:none}
+main:focus{outline:none}
+section[id]{scroll-margin-top:calc(var(--header-h) + 18px)}
+.wrap{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:10.5px;font-weight:500;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+}
+.eyebrow::before{content:"";width:5px;height:5px;background:var(--ink);flex:none}
+.eyebrow .index{color:var(--ink)}
+.eyebrow .sep{opacity:.45}
+.lede{font-size:17.5px;line-height:1.6;color:var(--body);max-width:47ch}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:50px;padding:0 22px;border:1px solid transparent;border-radius:8px;
+  font-size:14.5px;font-weight:600;letter-spacing:-.005em;cursor:pointer;
+  transition:background-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease);
+}
+.btn svg{width:14px;height:14px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--ink);color:var(--paper)}
+.btn-primary:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
+.btn-ghost{background:transparent;border-color:var(--control);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--control);background:color-mix(in srgb,var(--card) 55%,transparent);transform:translateY(-1px)}
+.btn-sm{height:40px;padding:0 16px;font-size:13px;border-radius:6px}
+.text-link{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--body);border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:color .2s,border-color .2s}
+.text-link:hover{color:var(--ink);border-color:var(--ink)}
+.text-link svg{width:11px;height:11px}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb,var(--paper) 84%,transparent);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s var(--ease),background-color .3s var(--ease);
+}
+.site-header.scrolled{border-bottom-color:var(--line)}
+.header-inner{height:var(--header-h);display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.brand svg{width:25px;height:25px;color:var(--ink)}
+.nav{display:flex;align-items:center;gap:28px;margin-left:12px}
+.nav a{font-size:13px;color:var(--body);position:relative;padding:6px 0;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ink);transition:right .3s var(--ease)}
+.nav a:hover{color:var(--ink)}
+.nav a:hover::after{right:0}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.theme-toggle{
+  width:40px;height:40px;border:1px solid var(--line);border-radius:50%;
+  background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  transition:background-color .2s,border-color .2s,transform .2s;
+}
+.theme-toggle:hover{background:var(--card);border-color:var(--line-strong)}
+.theme-toggle:active{transform:scale(.94)}
+.theme-toggle svg{width:16px;height:16px}
+html[data-theme="light"] .icon-sun{display:none}
+html[data-theme="dark"] .icon-moon{display:none}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(56px,7vw,92px) 0 0}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:24px;align-items:center}
+.hero-copy{position:relative;z-index:2;padding-bottom:24px}
+.hero h1{
+  font-size:clamp(58px,7.5vw,112px);
+  line-height:.9;
+  letter-spacing:-.055em;
+  font-weight:500;
+  margin:26px 0 0;
+  max-width:9ch;
+}
+.hero h1 .serif{font-size:1.04em;letter-spacing:-.025em;padding-right:.03em}
+.hero .lede{margin-top:30px}
+.cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+.availability{
+  margin-top:24px;font-family:var(--mono);font-size:10.5px;line-height:1.7;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+}
+.availability i{display:block;width:2px;height:2px;background:var(--line-strong);border-radius:50%}
+.availability .fa{font-family:var(--fa);font-size:12px;letter-spacing:0;text-transform:none}
+
+.hero-stage{position:relative;height:min(720px,76vw);min-height:600px}
+.stage-circle{
+  position:absolute;left:52%;top:47%;width:min(560px,94%);aspect-ratio:1;
+  border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.stage-circle::after{
+  content:"";position:absolute;right:9%;top:9%;width:7px;height:7px;border-radius:50%;
+  background:var(--ink);
+}
+.phone{position:absolute;left:50%;top:50%;--dw:312px;width:var(--dw)}
+.phone--back{--dw:258px;transform:translate(calc(-50% - clamp(100px,9.4vw,136px)),calc(-50% + 30px)) rotate(-7deg);filter:saturate(.94)}
+.phone--back .screen{-webkit-mask-image:linear-gradient(90deg,#000 52%,rgba(0,0,0,.45) 61%,transparent 68%);mask-image:linear-gradient(90deg,#000 52%,rgba(0,0,0,.45) 61%,transparent 68%)}
+.phone--front{transform:translate(calc(-50% + clamp(68px,6.25vw,90px)),calc(-50% - 22px)) rotate(2.2deg)}
+.phone.device.phone--front{box-shadow:-26px 0 28px -6px rgba(18,18,16,.85),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 3px #060606,0 70px 90px -60px rgba(22,20,15,.55),0 24px 40px -28px rgba(22,20,15,.4)}
+.stage-caption{
+  position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:16px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+  padding-top:14px;border-top:1px solid var(--line);
+}
+.hero-rule{margin-top:clamp(48px,6vw,80px)}
+.hero-rule-inner{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.hero-rule-inner span{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding:16px 20px 16px 0;
+}
+.hero-rule-inner span:not(:first-child){border-left:1px solid var(--line);padding-left:20px}
+
+/* ---------- device ---------- */
+.device{
+  position:relative;aspect-ratio:320/690;padding:8px;border-radius:46px;
+  background:#1D1C18;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.22),
+    inset 0 0 0 3px #060606,
+    0 70px 90px -60px rgba(22,20,15,.55),
+    0 24px 40px -28px rgba(22,20,15,.4);
+}
+.device::before{content:"";position:absolute;right:-2px;top:126px;width:3px;height:52px;background:#090909;border-radius:0 2px 2px 0}
+.device::after{content:"";position:absolute;left:-2px;top:112px;width:3px;height:34px;background:#090909;border-radius:2px 0 0 2px;box-shadow:0 46px 0 #090909}
+.hero-stage .phone{position:absolute;left:50%;top:50%}
+.screen{
+  --p-bg:#FBFBFB;--p-surface:#F2F2F2;--p-high:#ECECEC;--p-text:#1B1B1B;--p-sub:#4A4A4A;
+  --p-outline:#D6D6D6;--p-primary:#545454;--p-onprimary:#FFFFFF;--p-mine:#4F4F4F;--p-mine-text:#FFFFFF;
+  --p-avatar:#E4E4E4;--p-avatar-text:#1B1B1B;
+  position:relative;height:100%;border-radius:38px;overflow:hidden;
+  background:var(--p-bg);color:var(--p-text);
+  display:flex;flex-direction:column;
+  font-family:var(--sans);font-size:13px;line-height:1.4;
+  transition:background-color .35s var(--ease),color .35s var(--ease);
+}
+html[data-theme="dark"] .screen{
+  --p-bg:#131313;--p-surface:#1C1C1C;--p-high:#262626;--p-text:#E6E6E6;--p-sub:#C4C4C4;
+  --p-outline:#3F3F3F;--p-primary:#C9C9C9;--p-onprimary:#2A2A2A;--p-mine:#3D3D3D;--p-mine-text:#FFFFFF;
+  --p-avatar:#454545;--p-avatar-text:#E6E6E6;
+}
+.viewer[data-phone-theme="light"] .screen{
+  --p-bg:#FBFBFB;--p-surface:#F2F2F2;--p-high:#ECECEC;--p-text:#1B1B1B;--p-sub:#4A4A4A;
+  --p-outline:#D6D6D6;--p-primary:#545454;--p-onprimary:#FFFFFF;--p-mine:#4F4F4F;--p-mine-text:#FFFFFF;
+  --p-avatar:#E4E4E4;--p-avatar-text:#1B1B1B;
+}
+.viewer[data-phone-theme="dark"] .screen{
+  --p-bg:#131313;--p-surface:#1C1C1C;--p-high:#262626;--p-text:#E6E6E6;--p-sub:#C4C4C4;
+  --p-outline:#3F3F3F;--p-primary:#C9C9C9;--p-onprimary:#2A2A2A;--p-mine:#3D3D3D;--p-mine-text:#FFFFFF;
+  --p-avatar:#454545;--p-avatar-text:#E6E6E6;
+}
+.island{
+  position:absolute;top:9px;left:50%;transform:translateX(-50%);
+  width:82px;height:23px;border-radius:14px;background:#050505;z-index:6;
+}
+.statusbar{
+  height:43px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px 0 26px;font-size:11.5px;font-weight:600;letter-spacing:.01em;z-index:5;
+}
+.status-icons{display:flex;align-items:center;gap:5px;color:var(--p-text)}
+.status-icons svg{width:40px;height:11px}
+.av{
+  display:grid;place-items:center;width:40px;height:40px;flex:none;
+  border-radius:50%;background:var(--p-avatar);color:var(--p-avatar-text);
+  font-size:14px;font-weight:600;letter-spacing:0;
+}
+.appbar{height:56px;flex:none;display:flex;align-items:center;gap:11px;padding:0 13px 0 16px}
+.appbar .pavatar{width:28px;height:28px;font-size:11px;background:var(--p-primary);color:var(--p-onprimary)}
+.appbar-title{flex:1;font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.p-icon{width:36px;height:36px;display:grid;place-items:center;flex:none;color:var(--p-text);opacity:.9}
+.p-icon svg{width:19px;height:19px}
+.chat-list{flex:1;min-height:0;display:flex;flex-direction:column}
+.chat-row{position:relative;display:flex;align-items:center;gap:12px;height:68px;flex:none;padding:0 16px}
+.chat-row::after{content:"";position:absolute;left:68px;right:0;bottom:0;height:1px;background:var(--p-outline);opacity:.75}
+.chat-row:last-child::after{display:none}
+.chat-row .av{width:38px;height:38px;font-size:13px}
+.chat-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.chat-name{font-size:14.5px;font-weight:600;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-preview{font-size:12.5px;line-height:1.3;color:var(--p-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;flex:none}
+.chat-time{font-size:10.5px;color:var(--p-sub);letter-spacing:.01em}
+.unread{
+  min-width:17px;height:17px;padding:0 5px;border-radius:999px;
+  display:grid;place-items:center;background:var(--p-primary);color:var(--p-onprimary);
+  font-size:9.5px;font-weight:700;line-height:1;
+}
+.bottom-nav{
+  flex:none;height:68px;display:flex;align-items:flex-start;padding-top:7px;
+  border-top:1px solid var(--p-outline);
+}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--p-sub);letter-spacing:.01em}
+.nav-item svg{width:19px;height:19px}
+.nav-pill{width:56px;height:27px;border-radius:999px;display:grid;place-items:center;margin-bottom:-1px}
+.nav-item.on{color:var(--p-text);font-weight:600}
+.nav-item.on .nav-pill{background:var(--p-avatar)}
+.home-indicator{flex:none;height:19px;display:grid;place-items:center}
+.home-indicator::after{content:"";width:96px;height:4px;border-radius:999px;background:var(--p-text);opacity:.22}
+
+.thread-bar{height:62px;flex:none;display:flex;align-items:center;gap:7px;padding:0 9px}
+.t-back{width:38px;height:38px;display:grid;place-items:center;flex:none;color:var(--p-text)}
+.t-back svg{width:20px;height:20px}
+.thread-person{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.thread-person .av{width:34px;height:34px;font-size:12px}
+.t-name{font-size:14.5px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.t-status{font-size:10.5px;color:var(--p-sub);line-height:1.3;margin-top:2px;display:flex;align-items:center;gap:5px}
+.online-dot{width:5px;height:5px;border-radius:50%;background:var(--p-primary);flex:none}
+.messages{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:8px 13px 6px;overflow:hidden}
+.day{align-self:center;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--p-sub);margin:2px 0 8px;opacity:.8}
+.bubble{
+  max-width:79%;padding:8px 12px 7px;border-radius:17px;
+  font-size:13px;line-height:1.34;letter-spacing:-.005em;
+}
+.bubble.theirs{align-self:flex-start;background:var(--p-high);color:var(--p-text);border-bottom-left-radius:5px}
+.bubble.mine{align-self:flex-end;background:var(--p-mine);color:var(--p-mine-text);border-bottom-right-radius:5px}
+.bubble .meta{display:flex;justify-content:flex-end;align-items:center;gap:5px;font-size:8.5px;opacity:.6;margin-top:2px;line-height:1}
+.ticks{letter-spacing:-2px;font-size:9px}
+.typing-bubble{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:3px;
+  background:var(--p-high);border-radius:17px 17px 17px 5px;padding:12px 14px;margin-top:2px;
+}
+.typing-bubble i{width:4.5px;height:4.5px;border-radius:50%;background:var(--p-sub);animation:typing 1.15s infinite}
+.typing-bubble i:nth-child(2){animation-delay:.12s}
+.typing-bubble i:nth-child(3){animation-delay:.24s}
+@keyframes typing{
+  0%,55%,100%{opacity:.3;transform:translateY(0)}
+  25%{opacity:1;transform:translateY(-2px)}
+}
+.composer{flex:none;display:flex;align-items:center;gap:8px;padding:7px 11px 8px}
+.field{
+  flex:1;height:42px;border-radius:21px;background:var(--p-surface);
+  display:flex;align-items:center;padding:0 15px;font-size:12.5px;color:var(--p-sub);
+}
+.send{width:42px;height:42px;border-radius:50%;background:var(--p-primary);color:var(--p-onprimary);display:grid;place-items:center;flex:none}
+.send svg{width:17px;height:17px}
+.auth{flex:1;min-height:0;display:flex;flex-direction:column;padding:18px 24px 10px}
+.auth-mark{width:42px;height:42px;color:var(--p-primary);margin-top:8px}
+.auth h3{font-size:25px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin-top:20px}
+.auth .auth-sub{font-size:12.5px;line-height:1.5;color:var(--p-sub);margin-top:7px;max-width:26ch}
+.p-label{font-size:10.5px;font-weight:600;color:var(--p-sub);margin-top:19px;letter-spacing:.02em}
+.p-input{height:44px;border-radius:10px;background:var(--p-surface);margin-top:6px;display:flex;align-items:center;padding:0 13px;font-size:12.5px;color:var(--p-text)}
+.p-input.muted{color:var(--p-sub);letter-spacing:.14em}
+.p-button{height:44px;border-radius:10px;background:var(--p-primary);color:var(--p-onprimary);display:grid;place-items:center;font-size:13px;font-weight:600;margin-top:20px}
+.auth-switch{text-align:center;font-size:11.5px;color:var(--p-sub);margin-top:15px}
+.auth-switch b{color:var(--p-text);font-weight:600}
+.auth-foot{margin-top:auto;text-align:center;font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--p-sub);opacity:.55;padding-bottom:6px}
+
+/* ---------- screens section ---------- */
+.screens{padding:clamp(96px,11vw,150px) 0;background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);transition:background-color .4s var(--ease)}
+.section-head{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(32px,5vw,72px);align-items:end;margin-bottom:clamp(44px,5vw,68px)}
+.section-head h2{font-size:clamp(40px,5.2vw,68px);line-height:.96;letter-spacing:-.05em;font-weight:500;margin-top:18px;max-width:12ch}
+.section-head h2 .serif{font-size:1.03em}
+.section-side{justify-self:end;max-width:38ch;display:flex;flex-direction:column;gap:16px}
+.section-side p{font-size:15px;line-height:1.65;color:var(--body)}
+.section-side .mono{color:var(--muted);font-size:9.5px}
+.screens-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.screen-tabs{border-top:1px solid var(--line)}
+.screen-tab{
+  width:100%;display:grid;grid-template-columns:34px 1fr 22px;gap:12px;align-items:start;
+  background:transparent;border:0;border-bottom:1px solid var(--line);
+  padding:25px 6px 27px 0;text-align:left;cursor:pointer;color:var(--muted);
+  transition:color .25s var(--ease),background-color .25s var(--ease),padding .3s var(--ease);
+}
+.screen-tab:hover{color:var(--ink);background:color-mix(in srgb,var(--card) 35%,transparent);padding-left:8px}
+.screen-tab[aria-selected="true"]{color:var(--ink);padding-left:8px}
+.tab-num{font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding-top:8px;color:var(--muted)}
+.screen-tab[aria-selected="true"] .tab-num{color:var(--ink)}
+.tab-title{display:block;font-size:clamp(22px,2.2vw,27px);font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.tab-desc{display:block;font-size:13.5px;line-height:1.55;max-width:40ch;margin-top:8px;color:var(--muted);font-weight:400;letter-spacing:0}
+.tab-arrow{width:18px;height:18px;margin-top:6px;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .25s;color:var(--ink)}
+.screen-tab[aria-selected="true"] .tab-arrow{opacity:1;transform:none}
+.viewer{border:1px solid var(--line);background:var(--paper);padding:18px 18px 12px;display:flex;flex-direction:column;transition:background-color .4s var(--ease)}
+.viewer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 2px 14px;border-bottom:1px solid var(--line)}
+.viewer-toolbar .mono{font-size:9px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.live-dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.65}
+.seg{display:flex;border:1px solid var(--line);border-radius:5px;padding:2px;gap:2px}
+.seg button{
+  border:0;background:transparent;padding:5px 9px;border-radius:3px;cursor:pointer;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  transition:background-color .2s,color .2s;
+}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.viewer-stage{position:relative;display:grid;place-items:center;padding:30px 0 22px;overflow:hidden}
+.viewer-ring{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(480px,92%);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;pointer-events:none;
+}
+.viewer-stage .device{--dw:min(306px,100%);width:var(--dw);z-index:2}
+.panels{position:relative;flex:1;min-height:0;overflow:hidden}
+.app-panel{
+  position:absolute;inset:0;display:flex;flex-direction:column;min-height:0;
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .38s var(--ease),transform .38s var(--ease);
+}
+.app-panel.is-active{opacity:1;transform:none;pointer-events:auto}
+.viewer-foot{display:flex;justify-content:space-between;gap:16px;padding:12px 2px 0;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.viewer-foot .count{color:var(--ink)}
+
+/* ---------- principles ---------- */
+.principles{padding:clamp(96px,11vw,150px) 0}
+.principle-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.principle{
+  min-height:270px;padding:26px 26px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;transition:background-color .35s var(--ease);
+}
+.principle:hover{background:color-mix(in srgb,var(--card) 62%,transparent)}
+.p-num{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--muted)}
+.p-title{margin-top:auto;font-size:21px;font-weight:500;letter-spacing:-.03em;line-height:1.15;max-width:16ch}
+.p-desc{margin-top:11px;font-size:13.5px;line-height:1.6;color:var(--body);max-width:34ch}
+
+/* ---------- language ---------- */
+.language{padding:clamp(96px,11vw,150px) 0;border-top:1px solid var(--line);background:var(--paper-2)}
+.language-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,88px);align-items:center}
+.fa-overline{font-family:var(--fa);font-size:clamp(18px,2vw,23px);font-weight:300;line-height:1.8;color:var(--muted);margin-bottom:18px;direction:rtl}
+.language h2{font-size:clamp(38px,4.6vw,62px);line-height:.98;letter-spacing:-.048em;font-weight:500;max-width:12ch}
+.language h2 .serif{font-size:1.03em}
+.language .lede{font-size:15px;line-height:1.66;margin-top:24px;max-width:43ch}
+.locales{
+  list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;
+  margin:34px 0 0;padding:18px 0 0;border-top:1px solid var(--line);
+  gap:4px 0;max-width:46ch;
+}
+.locales li{font-size:11.5px;line-height:1.6;color:var(--muted)}
+.locales li:not(:last-child)::after{content:"/";margin:0 8px;color:var(--line-strong);font-size:10px}
+.rtl-wrap{justify-self:end;width:100%;max-width:470px}
+.rtl-card{
+  direction:rtl;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink);
+  font-family:var(--fa);font-size:14px;
+  box-shadow:0 40px 70px -60px rgba(23,22,19,.55);
+}
+.rtl-head{display:flex;align-items:center;gap:11px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.rtl-head .av{background:var(--ink);color:var(--paper);width:38px;height:38px;font-size:13px}
+.rtl-head-info{flex:1;min-width:0}
+.rtl-name{font-size:14.5px;font-weight:600;line-height:1.4}
+.rtl-status{font-size:10.5px;color:var(--muted);line-height:1.5;display:flex;align-items:center;gap:5px;margin-top:1px}
+.rtl-status .online-dot{background:var(--ink)}
+.rtl-time{font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:.04em}
+.rtl-body{display:flex;flex-direction:column;gap:7px;padding:20px 18px 24px;min-height:300px;justify-content:flex-end;background-image:radial-gradient(var(--line) .7px,transparent .7px);background-size:14px 14px;background-position:-2px -2px}
+.rtl-day{align-self:center;font-size:9.5px;letter-spacing:.06em;color:var(--muted);background:var(--paper);padding:2px 9px;border:1px solid var(--line);border-radius:999px;margin-bottom:8px}
+.rtl-bubble{max-width:78%;padding:9px 13px;border-radius:16px;line-height:1.75;font-size:13.5px}
+.rtl-bubble.theirs{align-self:flex-start;background:var(--card);color:var(--ink);border-bottom-right-radius:5px}
+.rtl-bubble.mine{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-left-radius:5px}
+.rtl-meta{display:block;font-size:8.5px;opacity:.55;margin-top:1px;letter-spacing:.02em}
+.rtl-composer{display:flex;align-items:center;gap:9px;padding:11px 14px;border-top:1px solid var(--line)}
+.rtl-field{flex:1;height:38px;border-radius:19px;background:var(--card);display:flex;align-items:center;padding:0 14px;font-size:12px;color:var(--muted)}
+.rtl-send{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none;font-family:var(--sans);font-size:16px;line-height:1}
+.rtl-caption{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+
+/* ---------- under the hood ---------- */
+.dark-band{
+  --paper:#141310;--paper-2:#191713;--ink:#F0ECE1;--body:#C4BEB0;--muted:#9C9587;--line:#302D26;--line-strong:#4B463B;--card:#1C1915;
+  background:var(--paper);color:var(--ink);padding:clamp(96px,11vw,150px) 0;
+  transition:background-color .4s var(--ease);
+}
+.dark-band .section-side p{color:var(--body)}
+.dark-band .eyebrow{color:var(--muted)}
+.dark-band .eyebrow::before,.dark-band .eyebrow .index{background:var(--ink);color:var(--ink)}
+.dark-band .eyebrow .index{background:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(40px,5vw,64px)}
+.stat{padding:26px 24px 24px 0;border-right:1px solid var(--line)}
+.stat:not(:first-child){padding-left:24px}
+.stat:last-child{border-right:0}
+.stat-value{font-size:clamp(34px,3.8vw,50px);font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.stat-label{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.stats-note{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:12px;text-align:right}
+.spec{margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--line)}
+.spec-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:24px;padding:19px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.spec-key{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.spec-val{font-size:15px;line-height:1.55;color:var(--body)}
+.spec-val strong{color:var(--ink);font-weight:500}
+.dark-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-top:32px}
+.dark-foot .mono{font-size:9px;letter-spacing:.12em;color:var(--muted)}
+.dark-foot .text-link{color:var(--ink);border-color:var(--line-strong)}
+
+/* ---------- close ---------- */
+.close{padding:clamp(110px,13vw,180px) 0 46px}
+.close h2{
+  font-size:clamp(58px,10.4vw,148px);line-height:.86;letter-spacing:-.06em;font-weight:500;
+  margin-top:22px;max-width:14ch;
+}
+.close h2 .serif{font-size:1.02em;letter-spacing:-.025em}
+.close-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-top:clamp(38px,5vw,56px);padding-top:28px;border-top:1px solid var(--line)}
+.close-note{font-family:var(--mono);font-size:10px;line-height:1.8;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right}
+.site-footer{border-top:1px solid var(--line);padding:36px 0 46px;margin-top:clamp(70px,9vw,110px)}
+.footer-grid{display:grid;grid-template-columns:1.6fr .7fr .7fr 1fr;gap:32px}
+.footer-brand .brand{font-size:22px}
+.footer-brand p{font-size:12.5px;line-height:1.6;color:var(--muted);margin-top:12px;max-width:26ch}
+.footer-col h3{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:3px 0 13px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer-col a{font-size:12.5px;color:var(--body);transition:color .2s}
+.footer-col a:hover{color:var(--ink)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- dialog ---------- */
+.get-dialog{
+  width:min(530px,calc(100% - 32px));border:1px solid var(--line);border-radius:3px;
+  padding:clamp(28px,5vw,46px);background:var(--paper);color:var(--ink);
+  box-shadow:0 50px 100px -40px rgba(0,0,0,.4);
+}
+.get-dialog::backdrop{background:rgba(18,17,14,.55);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.get-dialog[open]{animation:dialog-in .35s var(--ease)}
+@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+.dialog-close{
+  position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);
+  transition:background-color .2s;
+}
+.dialog-close:hover{background:var(--card)}
+.dialog-close svg{width:14px;height:14px}
+.get-dialog h2{font-size:clamp(34px,5vw,46px);line-height:.98;letter-spacing:-.045em;font-weight:500;margin-top:16px}
+.get-dialog p.dialog-body{font-size:14px;line-height:1.6;color:var(--body);margin-top:18px;max-width:38ch}
+.dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.dialog-note{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .85s var(--ease),transform .85s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .wrap{width:calc(100% - 48px)}
+  .hero-grid{grid-template-columns:1fr .9fr;gap:8px}
+  .hero h1{font-size:clamp(56px,7.8vw,92px)}
+  .hero-stage{height:700px;min-height:0}
+  .phone{--dw:276px}
+  .phone--back{display:none}
+  .phone--front{--dw:286px;transform:translate(-50%,calc(-50% - 10px)) rotate(2deg)}
+  .screens-grid{grid-template-columns:.85fr 1.15fr}
+  .principle{min-height:250px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--line)}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .footer-col.colophon{display:none}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{padding-bottom:0;max-width:640px}
+  .hero-stage{height:700px;margin-top:36px}
+  .stage-circle{left:50%;width:min(540px,90%)}
+  .phone--back{display:block;transform:translate(calc(-50% - 156px),calc(-50% + 26px)) rotate(-7deg);--dw:246px}
+  .phone--front{--dw:292px;transform:translate(calc(-50% + 74px),calc(-50% - 16px)) rotate(2.2deg)}
+  .hero-rule-inner{grid-template-columns:1fr}
+  .hero-rule-inner span{padding:12px 0}
+  .hero-rule-inner span:not(:first-child){border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .section-head{grid-template-columns:1fr;gap:24px}
+  .section-side{justify-self:start}
+  .screens-grid{grid-template-columns:1fr}
+  .screen-tabs{order:1;margin:0 0 8px}
+  .viewer{order:2}
+  .principle-grid{grid-template-columns:repeat(2,1fr)}
+  .language-grid{grid-template-columns:1fr;gap:48px}
+  .rtl-wrap{justify-self:start;max-width:520px}
+  .footer-grid{grid-template-columns:1fr 1fr;row-gap:36px}
+  .footer-brand{grid-column:1/-1}
+  .footer-brand p{max-width:40ch}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 40px)}
+  .header-inner{gap:14px}
+  .brand span{display:none}
+  .header-actions .btn span.long{display:none}
+  .hero{padding-top:44px}
+  .hero h1{font-size:clamp(52px,15vw,76px);max-width:8ch}
+  .hero .lede{font-size:16px;margin-top:24px}
+  .cta-row{gap:10px}
+  .btn{height:48px;padding:0 18px}
+  .hero-stage{height:690px;margin-top:24px}
+  .stage-circle{width:94%;left:50%;top:48%}
+  .phone--back{display:none}
+  .phone--front{--dw:min(286px,calc(100vw - 64px));transform:translate(-50%,calc(-50% - 10px)) rotate(1.4deg)}
+  .screens,.principles,.language,.dark-band{padding:88px 0}
+  .section-head h2{font-size:clamp(38px,11vw,52px)}
+  .viewer{padding:12px 12px 8px}
+  .viewer-stage{padding:22px 0 16px}
+  .viewer-ring{width:100%}
+  .viewer-stage .device{--dw:min(306px,100%)}
+  .screen-tab{grid-template-columns:26px 1fr 18px;gap:9px;padding:21px 4px 23px 0}
+  .tab-desc{font-size:13px}
+  .principle-grid{grid-template-columns:1fr}
+  .principle{min-height:0;padding:22px 22px 26px}
+  .p-title{margin-top:18px}
+  .p-num{order:0}
+  .language h2{font-size:clamp(36px,10.5vw,50px)}
+  .rtl-body{min-height:260px;padding:16px 14px 18px}
+  .rtl-head{padding:13px 14px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:20px 16px 18px 0}
+  .stat:not(:first-child){padding-left:16px}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3){border-top:1px solid var(--line)}
+  .spec-row{grid-template-columns:1fr;gap:6px;padding:16px 0}
+  .close{padding-top:96px}
+  .close h2{font-size:clamp(54px,15vw,82px);max-width:10ch}
+  .close-note{text-align:left}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-brand{grid-column:1/-1}
+  .footer-bottom{flex-direction:column;gap:8px}
+  .availability{gap:7px;font-size:9.5px}
+  .get-dialog{padding:30px 24px}
+}
+@media (max-width:380px){
+  .screen-tab{padding:18px 2px 20px 0}
+  .phone--front{--dw:252px}
+  .hero-stage{height:640px}
+  .viewer{width:calc(100% + 40px);margin-inline:-20px;border-left:0;border-right:0;border-radius:0}
+  .viewer-stage .device{--dw:min(306px,calc(100vw - 56px))}
+  .close h2{font-size:clamp(46px,13vw,60px)}
+}
+@media (max-width:360px){
+  .viewer .chat-row:nth-child(6){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <path d="M14 3H7.5A4.5 4.5 0 0 0 3 7.5V14M18 3h6.5A4.5 4.5 0 0 1 29 7.5V14M29 18v6.5a4.5 4.5 0 0 1-4.5 4.5H18M3 18v6.5A4.5 4.5 0 0 0 7.5 29H14" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16">
+    <path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 16 16">
+    <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 20 20">
+    <circle cx="8.7" cy="8.7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+    <path d="m13 13 3.4 3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-chevl" viewBox="0 0 20 20">
+    <path d="M12.2 4.5 6.7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-send" viewBox="0 0 20 20">
+    <path d="M10 16V4M4.8 9.2 10 4l5.2 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20">
+    <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20">
+    <path d="M16.2 12.3A7 7 0 0 1 7.7 3.8a7 7 0 1 0 8.5 8.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 20 20">
+    <path d="M3 9.3c0-3.2 2.9-5.8 6.6-5.8s6.6 2.6 6.6 5.8c0 3.3-2.9 5.9-6.6 5.9-.8 0-1.6-.1-2.3-.4L3.9 16l.7-3.2A5.6 5.6 0 0 1 3 9.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-settings" viewBox="0 0 20 20">
+    <path d="M3 6h9M15.5 6H17M3 14h2.5M9 14h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="13.7" cy="6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="7.2" cy="14" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 16 16">
+    <path d="m3.5 3.5 9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-status" viewBox="0 0 42 12">
+    <rect x="0" y="4.2" width="3" height="4.2" rx=".8" fill="currentColor"/>
+    <rect x="5" y="3.2" width="3" height="6" rx=".8" fill="currentColor"/>
+    <rect x="10" y="1.9" width="3" height="8.9" rx=".8" fill="currentColor"/>
+    <path d="M18.2 5.4a5.7 5.7 0 0 1 7.6 0l-1.1 1.2a4.1 4.1 0 0 0-5.4 0Z" fill="currentColor"/>
+    <circle cx="22" cy="9.1" r="1.15" fill="currentColor"/>
+    <rect x="30.5" y="2.7" width="9.5" height="6.6" rx="1.8" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+    <rect x="32" y="4.2" width="5.6" height="3.6" rx=".7" fill="currentColor"/>
+    <rect x="40.7" y="4.8" width="1.2" height="2.4" rx=".6" fill="currentColor" opacity=".55"/>
+  </symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Yap — back to top">
+      <svg aria-hidden="true"><use href="#mark"/></svg><span>Yap</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#screens">Screens</a>
+      <a href="#principles">Principles</a>
+      <a href="#language">Two directions</a>
+      <a href="#engine">Under the hood</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
+        <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="btn btn-primary btn-sm" type="button" data-open-dialog>Get Yap <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="index">Yap</span><span class="sep">/</span> A one-to-one messenger</p>
+        <h1 class="reveal" id="hero-title" style="--d:60ms">Just the<br><span class="serif">two</span> of you.</h1>
+        <p class="lede reveal" style="--d:120ms">No feed. No groups. No algorithm deciding who deserves your attention. Just fast, quiet chat with the people you actually message.</p>
+        <div class="cta-row reveal" style="--d:180ms">
+          <button class="btn btn-primary" type="button" data-open-dialog>Get Yap <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-ghost" href="#screens">See the screens <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        </div>
+        <p class="availability reveal" style="--d:240ms">Android 8.0+ <i></i> One-to-one only <i></i> English &amp; <span class="fa" lang="fa" dir="rtl">فارسی</span></p>
+      </div>
+
+      <div class="hero-stage reveal" style="--d:120ms" role="img" aria-label="Yap app previews">
+        <div class="stage-circle" aria-hidden="true"></div>
+
+        <!-- back phone: chats -->
+        <div class="device phone phone--back" aria-hidden="true">
+          <div class="screen">
+            <div class="island"></div>
+            <div class="statusbar"><span>9:41</span><span class="status-icons"><svg><use href="#i-status"/></svg></span></div>
+            <div class="appbar">
+              <span class="av pavatar">E</span>
+              <span class="appbar-title">Chats</span>
+              <span class="p-icon"><svg><use href="#i-search"/></svg></span>
+            </div>
+            <div class="chat-list">
+              <div class="chat-row">
+                <span class="av">M</span>
+                <span class="chat-info"><span class="chat-name">Mina Rahimi</span><span class="chat-preview">See you at eight — don’t be late.</span></span>
+                <span class="chat-side"><span class="chat-time">9:41</span><span class="unread">2</span></span>
+              </div>
+              <div class="chat-row">
+                <span class="av">N</span>
+                <span class="chat-info"><span class="chat-name">Nima Ahmadi</span><span class="chat-preview">Sending the file now.</span></span>
+                <span class="chat-side"><span class="chat-time">9:12</span><span class="unread">1</span></span>
+              </div>
+              <div class="chat-row">
+                <span class="av">S</span>
+                <span class="chat-info"><span class="chat-name">Sara Karimi</span><span class="chat-preview">You: That photo is perfect.</span></span>
+                <span class="chat-side"><span class="chat-time">8:47</span></span>
+              </div>
+              <div class="chat-row">
+                <span class="av">K</span>
+                <span class="chat-info"><span class="chat-name">Kian Moradi</span><span class="chat-preview">No worries, tomorrow works.</span></span>
+                <span class="chat-side"><span class="chat-time">Yesterday</span></span>
+              </div>
+            </div>
+            <nav class="bottom-nav" aria-hidden="true">
+              <span class="nav-item on"><span class="nav-pill"><svg><use href="#i-chat"/></svg></span>Chats</span>
+              <span class="nav-item"><span class="nav-pill"><svg><use href="#i-settings"/></svg></span>Settings</span>
+            </nav>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <!-- front phone: thread -->
+        <div class="device phone phone--front" aria-hidden="true">
+          <div class="screen">
+            <div class="island"></div>
+            <div class="statusbar"><span>9:41</span><span class="status-icons"><svg><use href="#i-status"/></svg></span></div>
+            <div class="thread-bar">
+              <span class="t-back"><svg><use href="#i-chevl"/></svg></span>
+              <div class="thread-person">
+                <span class="av">M</span>
+                <div><div class="t-name">Mina Rahimi</div><div class="t-status"><span class="online-dot"></span>online</div></div>
+              </div>
+              <span class="p-icon"><svg><use href="#i-search"/></svg></span>
+            </div>
+            <div class="messages">
+              <span class="day">Today</span>
+              <div class="bubble theirs">Are we still on for tonight?</div>
+              <div class="bubble mine">Yes. Same place as always.<span class="meta">9:38 <span class="ticks">✓✓</span></span></div>
+              <div class="bubble theirs">Good. I’m heading over now.</div>
+              <div class="bubble mine">I’ll be there in ten.<span class="meta">9:41 <span class="ticks">✓✓</span></span></div>
+              <div class="typing-bubble"><i></i><i></i><i></i></div>
+            </div>
+            <div class="composer"><div class="field">Message</div><div class="send"><svg><use href="#i-send"/></svg></div></div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+
+        <div class="stage-caption" aria-hidden="true"><span>Fig. 01 — Thread, light</span><span>Made for two</span></div>
+      </div>
+    </div>
+
+    <div class="wrap hero-rule reveal">
+      <div class="hero-rule-inner">
+        <span>No feed to fall into</span>
+        <span>No groups to manage</span>
+        <span>No algorithm in between</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="screens" id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow"><span class="index">01</span><span class="sep">/</span> The screens</p>
+          <h2 id="screens-title">Three screens.<br><span class="serif">That’s the app.</span></h2>
+        </div>
+        <div class="section-side reveal" style="--d:80ms">
+          <p>No tabs to learn, no hidden panels, no upsell. Yap opens into your conversations and gets out of the way.</p>
+          <p class="mono">Tap a screen below — or switch the mockup between light and dark.</p>
+        </div>
+      </div>
+
+      <div class="screens-grid">
+        <div class="screen-tabs reveal" role="tablist" aria-label="Yap screens" aria-orientation="vertical">
+          <button class="screen-tab" id="tab-chats" type="button" role="tab" aria-selected="true" aria-controls="panel-chats" tabindex="0">
+            <span class="tab-num">01</span>
+            <span><span class="tab-title">Chats</span><span class="tab-desc">Everything, and only everything. Your conversations, newest first. No stories, no suggestions, no sponsored row.</span></span>
+            <svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="screen-tab" id="tab-thread" type="button" role="tab" aria-selected="false" aria-controls="panel-thread" tabindex="-1">
+            <span class="tab-num">02</span>
+            <span><span class="tab-title">Thread</span><span class="tab-desc">The whole screen belongs to one conversation. Presence, typing, delivery, and a send button you can feel.</span></span>
+            <svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <button class="screen-tab" id="tab-signin" type="button" role="tab" aria-selected="false" aria-controls="panel-signin" tabindex="-1">
+            <span class="tab-num">03</span>
+            <span><span class="tab-title">Sign in</span><span class="tab-desc">No email. No phone number. No verification code. A username, a password, and you’re in.</span></span>
+            <svg class="tab-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+
+        <div class="viewer reveal" data-phone-theme="light" style="--d:80ms">
+          <div class="viewer-toolbar">
+            <span class="mono"><span class="live-dot"></span>Interactive mockup</span>
+            <div class="seg" role="group" aria-label="Mockup appearance">
+              <button type="button" data-phone-mode="light" aria-pressed="true">Light</button>
+              <button type="button" data-phone-mode="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+          <div class="viewer-stage">
+            <div class="viewer-ring" aria-hidden="true"></div>
+            <div class="device">
+              <div class="screen">
+                <div class="island"></div>
+                <div class="statusbar"><span>9:41</span><span class="status-icons"><svg><use href="#i-status"/></svg></span></div>
+                <div class="panels">
+                  <section class="app-panel is-active" id="panel-chats" role="tabpanel" aria-labelledby="tab-chats" tabindex="0">
+                    <div class="appbar">
+                      <span class="av pavatar">E</span>
+                      <span class="appbar-title">Chats</span>
+                      <span class="p-icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+                    </div>
+                    <div class="chat-list">
+                      <div class="chat-row">
+                        <span class="av">M</span>
+                        <span class="chat-info"><span class="chat-name">Mina Rahimi</span><span class="chat-preview">See you at eight — don’t be late.</span></span>
+                        <span class="chat-side"><span class="chat-time">9:41</span><span class="unread">2</span></span>
+                      </div>
+                      <div class="chat-row">
+                        <span class="av">N</span>
+                        <span class="chat-info"><span class="chat-name">Nima Ahmadi</span><span class="chat-preview">Sending the file now.</span></span>
+                        <span class="chat-side"><span class="chat-time">9:12</span><span class="unread">1</span></span>
+                      </div>
+                      <div class="chat-row">
+                        <span class="av">S</span>
+                        <span class="chat-info"><span class="chat-name">Sara Karimi</span><span class="chat-preview">You: That photo is perfect.</span></span>
+                        <span class="chat-side"><span class="chat-time">8:47</span></span>
+                      </div>
+                      <div class="chat-row">
+                        <span class="av">K</span>
+                        <span class="chat-info"><span class="chat-name">Kian Moradi</span><span class="chat-preview">No worries, tomorrow works.</span></span>
+                        <span class="chat-side"><span class="chat-time">Yesterday</span></span>
+                      </div>
+                      <div class="chat-row">
+                        <span class="av">L</span>
+                        <span class="chat-info"><span class="chat-name">Leila</span><span class="chat-preview">You: Safe trip. Text me when you land.</span></span>
+                        <span class="chat-side"><span class="chat-time">Mon</span></span>
+                      </div>
+                      <div class="chat-row">
+                        <span class="av">A</span>
+                        <span class="chat-info"><span class="chat-name">Arman</span><span class="chat-preview">Haha, exactly.</span></span>
+                        <span class="chat-side"><span class="chat-time">Sun</span></span>
+                      </div>
+                    </div>
+                    <nav class="bottom-nav" aria-label="App preview navigation">
+                      <span class="nav-item on"><span class="nav-pill"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>Chats</span>
+                      <span class="nav-item"><span class="nav-pill"><svg aria-hidden="true"><use href="#i-settings"/></svg></span>Settings</span>
+                    </nav>
+                    <div class="home-indicator"></div>
+                  </section>
+
+                  <section class="app-panel" id="panel-thread" role="tabpanel" aria-labelledby="tab-thread" tabindex="0" hidden>
+                    <div class="thread-bar">
+                      <span class="t-back"><svg aria-hidden="true"><use href="#i-chevl"/></svg></span>
+                      <div class="thread-person">
+                        <span class="av">M</span>
+                        <div><div class="t-name">Mina Rahimi</div><div class="t-status"><span class="online-dot"></span>online</div></div>
+                      </div>
+                      <span class="p-icon"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+                    </div>
+                    <div class="messages">
+                      <span class="day">Today</span>
+                      <div class="bubble theirs">Are we still on for tonight?</div>
+                      <div class="bubble mine">Yes. Same place as always.<span class="meta">9:38 <span class="ticks">✓✓</span></span></div>
+                      <div class="bubble theirs">Good. I’m heading over now.</div>
+                      <div class="bubble mine">I’ll be there in ten.<span class="meta">9:41 <span class="ticks">✓✓</span></span></div>
+                      <div class="typing-bubble"><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="composer"><div class="field">Message</div><div class="send"><svg aria-hidden="true"><use href="#i-send"/></svg></div></div>
+                    <div class="home-indicator"></div>
+                  </section>
+
+                  <section class="app-panel" id="panel-signin" role="tabpanel" aria-labelledby="tab-signin" tabindex="0" hidden>
+                    <div class="auth">
+                      <svg class="auth-mark" aria-hidden="true"><use href="#mark"/></svg>
+                      <h3>Welcome back.</h3>
+                      <p class="auth-sub">Sign in with a username. No email, no phone number.</p>
+                      <span class="p-label">Username</span>
+                      <div class="p-input">mina</div>
+                      <span class="p-label">Password</span>
+                      <div class="p-input muted">••••••••</div>
+                      <div class="p-button">Sign in</div>
+                      <div class="auth-switch">New here? <b>Create an account</b></div>
+                      <div class="auth-foot">Yap — version 1.0</div>
+                    </div>
+                    <div class="home-indicator"></div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="viewer-foot"><span>Fig. 02 — Rendered at 1×</span><span class="count" id="viewer-count">01 / 03</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="principles" id="principles" aria-labelledby="principles-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow"><span class="index">02</span><span class="sep">/</span> Principles</p>
+          <h2 id="principles-title">Fewer features,<br><span class="serif">held tighter.</span></h2>
+        </div>
+        <div class="section-side reveal" style="--d:80ms">
+          <p>Yap is small because every addition has to earn its place. What is left is the part that matters: a conversation that loads fast, feels alive, and never asks for more attention than it needs.</p>
+        </div>
+      </div>
+
+      <div class="principle-grid">
+        <article class="principle reveal">
+          <span class="p-num">01</span>
+          <h3 class="p-title">One conversation at a time</h3>
+          <p class="p-desc">No home feed waits behind a chat. Yap opens where you left off and stays there until you leave.</p>
+        </article>
+        <article class="principle reveal" style="--d:60ms">
+          <span class="p-num">02</span>
+          <h3 class="p-title">Farsi is first-class</h3>
+          <p class="p-desc">Full RTL mirroring, Yekan Bakh at a 1.15× line height, timestamps on the right side. One of 25 locales, not an afterthought.</p>
+        </article>
+        <article class="principle reveal" style="--d:120ms">
+          <span class="p-num">03</span>
+          <h3 class="p-title">Works before the bars</h3>
+          <p class="p-desc">Room is the source of truth. Messages queue in an outbox and send themselves when the socket comes back.</p>
+        </article>
+        <article class="principle reveal">
+          <span class="p-num">04</span>
+          <h3 class="p-title">Motion with manners</h3>
+          <p class="p-desc">Springs, not tweens. A press you can feel, a bubble that lands, nothing loops for decoration. Reduced motion is respected.</p>
+        </article>
+        <article class="principle reveal" style="--d:60ms">
+          <span class="p-num">05</span>
+          <h3 class="p-title">Yours to theme</h3>
+          <p class="p-desc">Light, dark, or the system. Dynamic colour on Android 12+, monochrome everywhere else. No accent fighting your wallpaper.</p>
+        </article>
+        <article class="principle reveal" style="--d:120ms">
+          <span class="p-num">06</span>
+          <h3 class="p-title">Small on purpose</h3>
+          <p class="p-desc">No groups, no feeds, no bots, no broadcast lists. One-to-one only. The constraint is the feature.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGE -->
+  <section class="language" id="language" aria-labelledby="language-title">
+    <div class="wrap language-grid">
+      <div class="reveal">
+        <p class="eyebrow"><span class="index">03</span><span class="sep">/</span> Two directions</p>
+        <p class="fa-overline" lang="fa" dir="rtl">دو نفر. یک گفتگو.</p>
+        <h2 id="language-title">English flows right.<br><span class="serif">Farsi flows left.</span><br>Both feel native.</h2>
+        <p class="lede">The whole interface flips for RTL — not just the words. Back gestures mirror, bubbles pick a side, and Persian gets its own typeface and line height so descenders breathe.</p>
+        <ul class="locales" aria-label="25 supported languages">
+          <li>English</li><li lang="fa">فارسی</li><li lang="ar">العربية</li><li>Azərbaycanca</li><li lang="bn">বাংলা</li><li>Deutsch</li><li>Español</li><li>Français</li><li lang="he">עברית</li><li lang="hi">हिन्दी</li><li>Bahasa Indonesia</li><li>Italiano</li><li lang="ja">日本語</li><li lang="ko">한국어</li><li>Bahasa Melayu</li><li>Nederlands</li><li>Polski</li><li>Português</li><li lang="ru">Русский</li><li lang="th">ไทย</li><li>Türkçe</li><li lang="uk">Українська</li><li lang="ur" dir="rtl">اردو</li><li>Tiếng Việt</li><li lang="zh">中文</li>
+        </ul>
+      </div>
+
+      <div class="rtl-wrap reveal" style="--d:100ms">
+        <div class="rtl-card" dir="rtl" lang="fa">
+          <div class="rtl-head">
+            <span class="av">م</span>
+            <div class="rtl-head-info">
+              <div class="rtl-name">مینا رحیمی</div>
+              <div class="rtl-status"><span class="online-dot"></span>آنلاین</div>
+            </div>
+            <span class="rtl-time">۹:۴۱</span>
+          </div>
+          <div class="rtl-body">
+            <span class="rtl-day">امروز</span>
+            <div class="rtl-bubble theirs">سلام! بلیت رو گرفتی؟</div>
+            <div class="rtl-bubble mine">گرفتم. ردیف پنجم، کنار هم.<span class="rtl-meta">۹:۳۸ ✓✓</span></div>
+            <div class="rtl-bubble theirs">عالیه. پس هشت می‌بینمت.</div>
+            <div class="rtl-bubble mine">منم همین‌طور. تا هشت.<span class="rtl-meta">۹:۴۱ ✓✓</span></div>
+          </div>
+          <div class="rtl-composer">
+            <div class="rtl-field">پیام…</div>
+            <div class="rtl-send" aria-hidden="true">↑</div>
+          </div>
+        </div>
+        <div class="rtl-caption"><span>Mockup — Farsi, RTL</span><span>Yekan Bakh in app</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNDER THE HOOD -->
+  <section class="dark-band" id="engine" aria-labelledby="engine-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow"><span class="index">04</span><span class="sep">/</span> Under the hood</p>
+          <h2 id="engine-title">A small app,<br><span class="serif">built honestly.</span></h2>
+        </div>
+        <div class="section-side reveal" style="--d:80ms">
+          <p>One Compose app, one Worker, one socket. No nav library, no DI framework, no server to babysit. The constraint is how it stays quick.</p>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><div class="stat-value">6 MB</div><div class="stat-label">APK ceiling</div></div>
+        <div class="stat"><div class="stat-value">1.2 s</div><div class="stat-label">Cold start target</div></div>
+        <div class="stat"><div class="stat-value">25</div><div class="stat-label">Locales</div></div>
+        <div class="stat"><div class="stat-value">0</div><div class="stat-label">Feeds</div></div>
+      </div>
+      <p class="stats-note reveal">Budgets from the design spec — not brags</p>
+
+      <div class="spec reveal">
+        <div class="spec-row"><span class="spec-key">Platform</span><span class="spec-val">Android · <strong>min SDK 26</strong></span></div>
+        <div class="spec-row"><span class="spec-key">Interface</span><span class="spec-val">Jetpack Compose, Material 3, monochrome by default</span></div>
+        <div class="spec-row"><span class="spec-key">Backend</span><span class="spec-val">Cloudflare Workers + Durable Objects</span></div>
+        <div class="spec-row"><span class="spec-key">Transport</span><span class="spec-val">One WebSocket, JSON frames, a retrying outbox</span></div>
+        <div class="spec-row"><span class="spec-key">Storage</span><span class="spec-val">Room — offline-first source of truth</span></div>
+        <div class="spec-row"><span class="spec-key">Account</span><span class="spec-val">Username + password. <strong>No email, no phone.</strong></span></div>
+      </div>
+
+      <div class="dark-foot reveal">
+        <span class="mono">No analytics. No ad SDK. No growth loop.</span>
+        <a class="text-link" href="https://github.com/ErfanBagheri404" target="_blank" rel="noopener">Find me on GitHub <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close" aria-labelledby="close-title">
+    <div class="wrap">
+      <p class="eyebrow reveal"><span class="index">05</span><span class="sep">/</span> The end</p>
+      <h2 class="reveal" id="close-title" style="--d:60ms">More talking.<br><span class="serif">Less everything.</span></h2>
+      <div class="close-row reveal" style="--d:120ms">
+        <div class="cta-row" style="margin-top:0">
+          <button class="btn btn-primary" type="button" data-open-dialog>Get Yap <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-ghost" href="#top">Back to the top <svg aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+        </div>
+        <p class="close-note">For Android 8.0 and up.<br>Bring one person you miss.</p>
+      </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="Yap — back to top"><svg aria-hidden="true" style="width:25px;height:25px"><use href="#mark"/></svg><span>Yap</span></a>
+            <p>A quieter messenger. One conversation, two people, nothing in between.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul><li><a href="#screens">Screens</a></li><li><a href="#principles">Principles</a></li><li><a href="#language">Two directions</a></li></ul>
+          </div>
+          <div class="footer-col">
+            <h3>Elsewhere</h3>
+            <ul><li><a href="https://github.com/ErfanBagheri404/Yap" target="_blank" rel="noopener">GitHub</a></li></ul>
+          </div>
+          <div class="footer-col colophon">
+            <h3>Colophon</h3>
+            <ul>
+              <li style="color:var(--body);font-size:12.5px;line-height:1.6">Set in Instrument Sans, Instrument Serif and Vazirmatn.</li>
+              <li style="color:var(--muted);font-size:12.5px">Built with Jetpack Compose.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Yap · Erfan Bagheri</span>
+          <span>Made for Android, in both directions</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<dialog class="get-dialog" id="get-dialog" aria-labelledby="dialog-title">
+  <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <p class="eyebrow"><span class="index">Get Yap</span></p>
+  <h2 id="dialog-title">Not on the Play Store.<br><span class="serif">Yet.</span></h2>
+  <p class="dialog-body">Yap is a working Android app, still in development. Grab the latest signed build from GitHub Releases.</p>
+  <div class="dialog-actions">
+    <a class="btn btn-primary" href="https://github.com/ErfanBagheri404/Yap/releases/latest" target="_blank" rel="noopener">Get the latest build <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <button class="btn btn-ghost" type="button" data-close-dialog>Keep looking around</button>
+  </div>
+  <p class="dialog-note">Android 8.0+ · One-to-one only · English &amp; فارسی</p>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* header hairline */
+  var header = document.querySelector('.site-header');
+  var onScroll = function () {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* theme */
+  var root = document.documentElement;
+  var toggle = document.querySelector('.theme-toggle');
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  function paintTheme() {
+    var dark = root.dataset.theme === 'dark';
+    if (toggle) toggle.setAttribute('aria-pressed', String(dark));
+    if (toggle) toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    if (themeColor) themeColor.setAttribute('content', dark ? '#121210' : '#F4F1EA');
+  }
+  paintTheme();
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('yap-theme', root.dataset.theme); } catch (e) {}
+      paintTheme();
+    });
+  }
+
+  /* screen tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.screen-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.viewer .app-panel'));
+  var counter = document.getElementById('viewer-count');
+  var order = ['chats', 'thread', 'signin'];
+
+  function selectScreen(name, focus) {
+    tabs.forEach(function (tab) {
+      var on = tab.id === 'tab-' + name;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    });
+    panels.forEach(function (panel) {
+      var on = panel.id === 'panel-' + name;
+      panel.classList.toggle('is-active', on);
+      if (on) {
+        panel.removeAttribute('hidden');
+      } else {
+        window.setTimeout(function () {
+          if (!panel.classList.contains('is-active')) panel.setAttribute('hidden', '');
+        }, 300);
+      }
+    });
+    var index = order.indexOf(name);
+    if (counter) counter.textContent = '0' + (index + 1) + ' / 03';
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      selectScreen(tab.id.replace('tab-', ''), false);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var current = tabs.indexOf(tab);
+      var next = current;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectScreen(tabs[next].id.replace('tab-', ''), true);
+    });
+  });
+
+  /* mockup appearance */
+  var viewer = document.querySelector('.viewer');
+  var modeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-phone-mode]'));
+  modeButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var mode = button.getAttribute('data-phone-mode');
+      if (viewer) viewer.setAttribute('data-phone-theme', mode);
+      modeButtons.forEach(function (other) {
+        other.setAttribute('aria-pressed', String(other === button));
+      });
+    });
+  });
+
+  /* dialog */
+  var dialog = document.getElementById('get-dialog');
+  var openers = Array.prototype.slice.call(document.querySelectorAll('[data-open-dialog]'));
+  var closers = Array.prototype.slice.call(document.querySelectorAll('[data-close-dialog]'));
+  var returnFocus = null;
+  openers.forEach(function (opener) {
+    opener.addEventListener('click', function () {
+      if (dialog && typeof dialog.showModal === 'function') {
+        returnFocus = opener;
+        dialog.showModal();
+      }
+    });
+  });
+  closers.forEach(function (closer) {
+    closer.addEventListener('click', function () {
+      if (dialog) dialog.close();
+    });
+  });
+  if (dialog) {
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      if (returnFocus) returnFocus.focus();
+      returnFocus = null;
+    });
+  }
+
+  /* reveal */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (item) { io.observe(item); });
+  } else {
+    items.forEach(function (item) { item.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

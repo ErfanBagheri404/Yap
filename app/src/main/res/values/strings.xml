@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+    <string name="notif_channel_messages">Messages</string>
+    <string name="notif_channel_sync">Connection</string>
+    <string name="notif_sync_text">Connected — new messages will notify</string>
+
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_send">Send</string>
+    <string name="action_done">Done</string>
+
+    <string name="auth_login_title">Welcome back</string>
+    <string name="auth_register_title">Create account</string>
+    <string name="auth_register_subtitle">Pick a username — you can add your name later</string>
+    <string name="auth_subtitle">Sign in with your username and password</string>
+    <string name="field_username">Username</string>
+    <string name="field_password">Password</string>
+    <string name="field_display_name">Display name</string>
+    <string name="hint_username">e.g. ali_92</string>
+    <string name="hint_password">At least 8 characters</string>
+    <string name="hint_display_name">The name others will see</string>
+    <string name="action_login">Log in</string>
+    <string name="action_register">Sign up</string>
+    <string name="action_create_account">Create account</string>
+    <string name="action_have_account">Already have an account? Log in</string>
+
+    <string name="error_invalid_username">Use 3–20 characters: a–z, 0–9 or _</string>
+    <string name="error_short_password">Password must be at least 8 characters</string>
+    <string name="error_network">Can’t reach the server. Check your connection.</string>
+    <string name="error_credentials">Wrong username or password</string>
+    <string name="error_username_taken">That username is taken</string>
+    <string name="error_generic">Something went wrong</string>
+    <string name="error_user_not_found">No user with that username</string>
+    <string name="error_missing_fields">Fill in every field</string>
+
+    <string name="chats_title">Chats</string>
+    <string name="settings_title">Settings</string>
+    <string name="action_search">Search</string>
+    <string name="new_chat_title">New chat</string>
+    <string name="search_username_hint">Search by username</string>
+    <string name="search_empty">No one found</string>
+    <string name="chats_empty_title">No chats yet</string>
+    <string name="chats_empty_body">Find someone by username and send the first message.</string>
+    <string name="btn_message">Message</string>
+
+    <string name="thread_typing">typing…</string>
+    <string name="thread_online">online</string>
+    <string name="thread_offline">offline</string>
+    <string name="msg_hint">Message…</string>
+    <string name="msg_sending">Sending…</string>
+    <string name="msg_failed">Not sent</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="you">You</string>
+    <string name="cd_unread">Unread messages</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_member_since">Member since %1$s</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_logout">Log out</string>
+
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_dynamic_color_desc">Take colors from your wallpaper</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_change_password">Change password</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="password_current">Current password</string>
+    <string name="password_new">New password</string>
+    <string name="password_changed">Password changed</string>
+    <string name="auth_error">Couldn’t sign in. Check your details and try again.</string>
+    <string name="verify_sent">Verification email sent. Check your inbox.</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="save_failed">Couldn’t save. Try again</string>
+    <string name="avatar_changed">Photo updated</string>
+    <string name="avatar_failed">Couldn’t update photo</string>
+    <string name="password_failed">Couldn’t change password</string>
+    <string name="api_omitted_sources">Some folders contained items that aren’t in Yap yet. They were skipped.</string>
+</resources>

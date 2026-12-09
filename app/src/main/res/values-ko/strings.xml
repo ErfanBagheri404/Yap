@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">취소</string>
+    <string name="action_save">저장</string>
+    <string name="action_retry">다시 시도</string>
+    <string name="action_send">보내기</string>
+    <string name="action_done">완료</string>
+
+    <string name="auth_login_title">다시 오신 것을 환영해요</string>
+    <string name="auth_register_title">계정 만들기</string>
+    <string name="auth_subtitle">아이디와 비밀번호로 로그인하세요</string>
+    <string name="field_username">아이디</string>
+    <string name="field_password">비밀번호</string>
+    <string name="field_display_name">표시 이름</string>
+    <string name="hint_username">예: ali_92</string>
+    <string name="hint_password">8자 이상</string>
+    <string name="hint_display_name">다른 사람이 보게 될 이름</string>
+    <string name="action_login">로그인</string>
+    <string name="action_register">회원가입</string>
+    <string name="action_create_account">계정 만들기</string>
+    <string name="action_have_account">이미 계정이 있나요? 로그인</string>
+
+    <string name="error_invalid_username">3~20자, a~z, 0~9, _를 사용하세요</string>
+    <string name="error_short_password">비밀번호는 8자 이상이어야 해요</string>
+    <string name="error_network">서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.</string>
+    <string name="error_credentials">아이디 또는 비밀번호가 틀렸어요</string>
+    <string name="error_username_taken">이미 사용 중인 아이디예요</string>
+    <string name="error_generic">문제가 발생했어요</string>
+    <string name="error_user_not_found">그런 아이디의 사용자가 없어요</string>
+    <string name="error_missing_fields">모든 항목을 입력해 주세요</string>
+
+    <string name="chats_title">채팅</string>
+    <string name="settings_title">설정</string>
+    <string name="action_search">검색</string>
+    <string name="new_chat_title">새 채팅</string>
+    <string name="search_username_hint">아이디로 검색</string>
+    <string name="search_empty">아무도 찾지 못했어요</string>
+    <string name="chats_empty_title">아직 채팅이 없어요</string>
+    <string name="chats_empty_body">아이디로 상대를 찾아 첫 메시지를 보내 보세요.</string>
+    <string name="btn_message">메시지</string>
+
+    <string name="thread_typing">입력 중…</string>
+    <string name="thread_online">접속 중</string>
+    <string name="thread_offline">오프라인</string>
+    <string name="msg_hint">메시지 입력…</string>
+    <string name="msg_sending">보내는 중…</string>
+    <string name="msg_failed">전송되지 않았어요</string>
+    <string name="today">오늘</string>
+    <string name="yesterday">어제</string>
+    <string name="you">나</string>
+    <string name="cd_unread">읽지 않은 메시지</string>
+
+    <string name="profile_title">프로필</string>
+    <string name="profile_member_since">%1$s부터 멤버</string>
+    <string name="profile_edit">프로필 편집</string>
+    <string name="profile_logout">로그아웃</string>
+
+    <string name="settings_appearance">모양</string>
+    <string name="settings_theme">테마</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="settings_dynamic_color">다이나믹 색상</string>
+    <string name="settings_dynamic_color_desc">배경화면 색상을 그대로 사용</string>
+    <string name="settings_language">언어</string>
+    <string name="language_system">시스템 기본값</string>
+    <string name="settings_account">계정</string>
+    <string name="settings_change_password">비밀번호 변경</string>
+    <string name="settings_about">정보</string>
+    <string name="settings_version">버전 %1$s</string>
+    <string name="password_current">현재 비밀번호</string>
+    <string name="password_new">새 비밀번호</string>
+    <string name="password_changed">비밀번호가 변경되었어요</string>
+    <string name="auth_error">로그인할 수 없습니다. 정보를 확인하고 다시 시도하세요.</string>
+    <string name="verify_sent">인증 이메일을 보냈습니다. 받은편지함을 확인하세요.</string>
+    <string name="profile_saved">프로필 저장됨</string>
+    <string name="save_failed">저장할 수 없습니다. 다시 시도하세요</string>
+    <string name="avatar_changed">사진 업데이트됨</string>
+    <string name="avatar_failed">사진을 업데이트할 수 없습니다</string>
+    <string name="password_failed">비밀번호를 변경할 수 없습니다</string>
+    <string name="api_omitted_sources">일부 폴더에 아직 Yap에 없는 항목이 있었습니다. 건너뛰었습니다.</string>
+</resources>

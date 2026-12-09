@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_retry">Спробувати ще</string>
+    <string name="action_send">Надіслати</string>
+    <string name="action_done">Готово</string>
+
+    <string name="auth_login_title">З поверненням</string>
+    <string name="auth_register_title">Створити обліковий запис</string>
+    <string name="auth_subtitle">Увійдіть за допомогою імені користувача та пароля</string>
+    <string name="field_username">Ім’я користувача</string>
+    <string name="field_password">Пароль</string>
+    <string name="field_display_name">Відображуване ім’я</string>
+    <string name="hint_username">напр. ali_92</string>
+    <string name="hint_password">Щонайменше 8 символів</string>
+    <string name="hint_display_name">Ім’я, яке бачитимуть інші</string>
+    <string name="action_login">Увійти</string>
+    <string name="action_register">Зареєструватися</string>
+    <string name="action_create_account">Створити обліковий запис</string>
+    <string name="action_have_account">Уже маєте обліковий запис? Увійти</string>
+
+    <string name="error_invalid_username">Використовуйте 3–20 символів: a–z, 0–9 або _</string>
+    <string name="error_short_password">Пароль має містити щонайменше 8 символів</string>
+    <string name="error_network">Не вдається зв’язатися з сервером. Перевірте з’єднання.</string>
+    <string name="error_credentials">Хибне ім’я користувача або пароль</string>
+    <string name="error_username_taken">Таке ім’я користувача вже зайняте</string>
+    <string name="error_generic">Щось пішло не так</string>
+    <string name="error_user_not_found">Користувача з таким ім’ям не знайдено</string>
+    <string name="error_missing_fields">Заповніть усі поля</string>
+
+    <string name="chats_title">Чати</string>
+    <string name="settings_title">Налаштування</string>
+    <string name="action_search">Пошук</string>
+    <string name="new_chat_title">Новий чат</string>
+    <string name="search_username_hint">Пошук за іменем користувача</string>
+    <string name="search_empty">Нікого не знайдено</string>
+    <string name="chats_empty_title">Чатів ще немає</string>
+    <string name="chats_empty_body">Знайдіть когось за іменем користувача та надішліть перше повідомлення.</string>
+    <string name="btn_message">Повідомлення</string>
+
+    <string name="thread_typing">пише…</string>
+    <string name="thread_online">в мережі</string>
+    <string name="thread_offline">не в мережі</string>
+    <string name="msg_hint">Повідомлення…</string>
+    <string name="msg_sending">Надсилання…</string>
+    <string name="msg_failed">Не надіслано</string>
+    <string name="today">Сьогодні</string>
+    <string name="yesterday">Вчора</string>
+    <string name="you">Ви</string>
+    <string name="cd_unread">Непрочитані повідомлення</string>
+
+    <string name="profile_title">Профіль</string>
+    <string name="profile_member_since">Учасник із %1$s</string>
+    <string name="profile_edit">Редагувати профіль</string>
+    <string name="profile_logout">Вийти</string>
+
+    <string name="settings_appearance">Вигляд</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_system">Системна</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
+    <string name="settings_dynamic_color">Динамічний колір</string>
+    <string name="settings_dynamic_color_desc">Брати кольори з шпалер</string>
+    <string name="settings_language">Мова</string>
+    <string name="language_system">Системна за замовчуванням</string>
+    <string name="settings_account">Обліковий запис</string>
+    <string name="settings_change_password">Змінити пароль</string>
+    <string name="settings_about">Про програму</string>
+    <string name="settings_version">Версія %1$s</string>
+    <string name="password_current">Поточний пароль</string>
+    <string name="password_new">Новий пароль</string>
+    <string name="password_changed">Пароль змінено</string>
+    <string name="auth_error">Не вдалося увійти. Перевірте дані та спробуйте ще раз.</string>
+    <string name="verify_sent">Лист із підтвердженням надіслано. Перевірте пошту.</string>
+    <string name="profile_saved">Профіль збережено</string>
+    <string name="save_failed">Не вдалося зберегти. Спробуйте ще раз</string>
+    <string name="avatar_changed">Фото оновлено</string>
+    <string name="avatar_failed">Не вдалося оновити фото</string>
+    <string name="password_failed">Не вдалося змінити пароль</string>
+    <string name="api_omitted_sources">У деяких папках були елементи, яких ще немає в Yap. Їх пропущено.</string>
+</resources>

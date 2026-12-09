@@ -1,0 +1,148 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate repository variable
+        env:
+          BASE_URL: ${{ vars.YAP_BASE_URL }}
+        run: |
+          if [ -z "$BASE_URL" ]; then
+            echo "::error::Set the repository variable YAP_BASE_URL (Settings > Secrets and variables > Actions > Variables) to your deployed Worker URL."
+            exit 1
+          fi
+
+      - name: Compute next version from commit messages
+        id: version
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          PREV_TAG="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          if [ -n "$PREV_TAG" ]; then
+            RANGE="$PREV_TAG..HEAD"
+            VERSION="${PREV_TAG#v}"
+          else
+            RANGE="HEAD"
+            VERSION="0.1.2"
+          fi
+
+          LOG="$(git log "$RANGE" --no-merges --pretty=format:'%s%n%b')"
+          if printf '%s' "$LOG" | grep -qE '(^[a-zA-Z]+(\(.+\))?!:)|BREAKING CHANGE'; then
+            BUMP=major
+          elif printf '%s' "$LOG" | grep -qE '^feat(\(.+\))?:'; then
+            BUMP=minor
+          else
+            BUMP=patch
+          fi
+
+          IFS=. read -r MAJOR MINOR PATCH <<< "$VERSION"
+          case "$BUMP" in
+            major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+            minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+            patch) PATCH=$((PATCH + 1)) ;;
+          esac
+          NEXT="$MAJOR.$MINOR.$PATCH"
+          # Strictly increasing Android versionCode; upgrade path for 0.x and 1.x.
+          CODE=$((MAJOR * 1000000 + MINOR * 1000 + PATCH))
+
+          {
+            echo "version=$NEXT"
+            echo "tag=v$NEXT"
+            echo "code=$CODE"
+            echo "previous=$PREV_TAG"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;35.0.0'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Build APK
+        env:
+          BASE_URL: ${{ vars.YAP_BASE_URL }}
+          VERSION_NAME: ${{ steps.version.outputs.version }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          KEYSTORE_B64: ${{ secrets.YAP_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.YAP_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.YAP_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.YAP_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export YAP_BASE_URL="$BASE_URL"
+          export YAP_VERSION_NAME="$VERSION_NAME"
+          export YAP_VERSION_CODE="$VERSION_CODE"
+
+          if [ -n "${KEYSTORE_B64:-}" ]; then
+            for v in STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+              if [ -z "${!v:-}" ]; then
+                echo "::error::Missing signing secret YAP_$v (required with YAP_KEYSTORE_BASE64)."
+                exit 1
+              fi
+            done
+            printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/yap.jks"
+            export YAP_KEYSTORE_PATH="$RUNNER_TEMP/yap.jks"
+            export YAP_STORE_PASSWORD="$STORE_PASSWORD"
+            export YAP_KEY_ALIAS="$KEY_ALIAS"
+            export YAP_KEY_PASSWORD="$KEY_PASSWORD"
+            ./gradlew :app:assembleRelease
+            APK="app/build/outputs/apk/release/app-release.apk"
+          else
+            echo "::warning::No YAP_KEYSTORE_BASE64 secret; attaching a debug-signed APK."
+            ./gradlew :app:assembleDebug
+            APK="app/build/outputs/apk/debug/app-debug.apk"
+          fi
+
+          cp "$APK" "Yap-$VERSION_NAME.apk"
+          ls -lh "Yap-$VERSION_NAME.apk"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+          PREVIOUS: ${{ steps.version.outputs.previous }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Changes"
+            if [ -n "$PREVIOUS" ]; then
+              git log "$PREVIOUS..HEAD" --no-merges --pretty=format:"- %s ([%h](https://github.com/$REPO/commit/%H))" || true
+              echo
+              echo
+              echo "**Full Changelog:** https://github.com/$REPO/compare/$PREVIOUS...$TAG"
+            else
+              git log --no-merges --pretty=format:"- %s ([%h](https://github.com/$REPO/commit/%H))" || true
+              echo
+            fi
+          } > release-notes.md
+
+          gh release create "$TAG" "Yap-$VERSION.apk" \
+            --target "$GITHUB_SHA" \
+            --title "Yap $TAG" \
+            --notes-file release-notes.md

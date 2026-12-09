@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_retry">Cuba lagi</string>
+    <string name="action_send">Hantar</string>
+    <string name="action_done">Selesai</string>
+
+    <string name="auth_login_title">Selamat kembali</string>
+    <string name="auth_register_title">Cipta akaun</string>
+    <string name="auth_subtitle">Log masuk dengan nama pengguna dan kata laluan</string>
+    <string name="field_username">Nama pengguna</string>
+    <string name="field_password">Kata laluan</string>
+    <string name="field_display_name">Nama paparan</string>
+    <string name="hint_username">cth. ali_92</string>
+    <string name="hint_password">Sekurang-kurangnya 8 aksara</string>
+    <string name="hint_display_name">Nama yang orang lain akan lihat</string>
+    <string name="action_login">Log masuk</string>
+    <string name="action_register">Daftar</string>
+    <string name="action_create_account">Cipta akaun</string>
+    <string name="action_have_account">Sudah ada akaun? Log masuk</string>
+
+    <string name="error_invalid_username">Gunakan 3–20 aksara: a–z, 0–9 atau _</string>
+    <string name="error_short_password">Kata laluan mesti sekurang-kurangnya 8 aksara</string>
+    <string name="error_network">Tidak dapat mencapai pelayan. Semak sambungan anda.</string>
+    <string name="error_credentials">Nama pengguna atau kata laluan salah</string>
+    <string name="error_username_taken">Nama pengguna tersebut telah digunakan</string>
+    <string name="error_generic">Terjadi ralat</string>
+    <string name="error_user_not_found">Tiada pengguna dengan nama tersebut</string>
+    <string name="error_missing_fields">Isi setiap medan</string>
+
+    <string name="chats_title">Sembang</string>
+    <string name="settings_title">Tetapan</string>
+    <string name="action_search">Cari</string>
+    <string name="new_chat_title">Sembang baharu</string>
+    <string name="search_username_hint">Cari mengikut nama pengguna</string>
+    <string name="search_empty">Tiada siapa dijumpai</string>
+    <string name="chats_empty_title">Belum ada sembang</string>
+    <string name="chats_empty_body">Cari seseorang mengikut nama pengguna dan hantar mesej pertama.</string>
+    <string name="btn_message">Mesej</string>
+
+    <string name="thread_typing">menaip…</string>
+    <string name="thread_online">dalam talian</string>
+    <string name="thread_offline">luar talian</string>
+    <string name="msg_hint">Mesej…</string>
+    <string name="msg_sending">Menghantar…</string>
+    <string name="msg_failed">Tidak dihantar</string>
+    <string name="today">Hari ini</string>
+    <string name="yesterday">Semalam</string>
+    <string name="you">Anda</string>
+    <string name="cd_unread">Mesej belum dibaca</string>
+
+    <string name="profile_title">Profil</string>
+    <string name="profile_member_since">Ahli sejak %1$s</string>
+    <string name="profile_edit">Ubah profil</string>
+    <string name="profile_logout">Log keluar</string>
+
+    <string name="settings_appearance">Penampilan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Cerah</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="settings_dynamic_color">Warna dinamik</string>
+    <string name="settings_dynamic_color_desc">Ambil warna daripada latar belakang anda</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_system">Tetapan sistem</string>
+    <string name="settings_account">Akaun</string>
+    <string name="settings_change_password">Tukar kata laluan</string>
+    <string name="settings_about">Perihal</string>
+    <string name="settings_version">Versi %1$s</string>
+    <string name="password_current">Kata laluan semasa</string>
+    <string name="password_new">Kata laluan baharu</string>
+    <string name="password_changed">Kata laluan ditukar</string>
+    <string name="auth_error">Tidak dapat log masuk. Semak maklumat anda dan cuba lagi.</string>
+    <string name="verify_sent">E-mel pengesahan dihantar. Semak peti masuk anda.</string>
+    <string name="profile_saved">Profil disimpan</string>
+    <string name="save_failed">Tidak dapat menyimpan. Cuba lagi</string>
+    <string name="avatar_changed">Foto dikemas kini</string>
+    <string name="avatar_failed">Tidak dapat mengemas kini foto</string>
+    <string name="password_failed">Tidak dapat menukar kata laluan</string>
+    <string name="api_omitted_sources">Sesetengah folder mengandungi item yang belum ada dalam Yap. Item itu dilangkau.</string>
+</resources>

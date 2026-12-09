@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_save">บันทึก</string>
+    <string name="action_retry">ลองอีกครั้ง</string>
+    <string name="action_send">ส่ง</string>
+    <string name="action_done">เสร็จสิ้น</string>
+
+    <string name="auth_login_title">ยินดีต้อนรับกลับ</string>
+    <string name="auth_register_title">สร้างบัญชี</string>
+    <string name="auth_subtitle">ลงชื่อเข้าใช้ด้วยชื่อผู้ใช้และรหัสผ่านของคุณ</string>
+    <string name="field_username">ชื่อผู้ใช้</string>
+    <string name="field_password">รหัสผ่าน</string>
+    <string name="field_display_name">ชื่อที่แสดง</string>
+    <string name="hint_username">เช่น ali_92</string>
+    <string name="hint_password">อย่างน้อย 8 ตัวอักษร</string>
+    <string name="hint_display_name">ชื่อที่ผู้อื่นจะเห็น</string>
+    <string name="action_login">เข้าสู่ระบบ</string>
+    <string name="action_register">สมัคร</string>
+    <string name="action_create_account">สร้างบัญชี</string>
+    <string name="action_have_account">มีบัญชีอยู่แล้ว? เข้าสู่ระบบ</string>
+
+    <string name="error_invalid_username">ใช้ 3–20 ตัวอักษร: a–z, 0–9 หรือ _</string>
+    <string name="error_short_password">รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร</string>
+    <string name="error_network">ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อของคุณ</string>
+    <string name="error_credentials">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</string>
+    <string name="error_username_taken">ชื่อผู้ใช้นี้ถูกใช้ไปแล้ว</string>
+    <string name="error_generic">เกิดข้อผิดพลาดบางอย่าง</string>
+    <string name="error_user_not_found">ไม่มีผู้ใช้ที่มีชื่อผู้ใช้นี้</string>
+    <string name="error_missing_fields">กรอกข้อมูลในทุกช่อง</string>
+
+    <string name="chats_title">แชท</string>
+    <string name="settings_title">ตั้งค่า</string>
+    <string name="action_search">ค้นหา</string>
+    <string name="new_chat_title">แชทใหม่</string>
+    <string name="search_username_hint">ค้นหาด้วยชื่อผู้ใช้</string>
+    <string name="search_empty">ไม่พบใคร</string>
+    <string name="chats_empty_title">ยังไม่มีแชท</string>
+    <string name="chats_empty_body">ค้นหาใครบางคนด้วยชื่อผู้ใช้แล้วส่งข้อความแรก</string>
+    <string name="btn_message">ข้อความ</string>
+
+    <string name="thread_typing">กำลังพิมพ์…</string>
+    <string name="thread_online">ออนไลน์</string>
+    <string name="thread_offline">ออฟไลน์</string>
+    <string name="msg_hint">ข้อความ…</string>
+    <string name="msg_sending">กำลังส่ง…</string>
+    <string name="msg_failed">ไม่ได้ส่ง</string>
+    <string name="today">วันนี้</string>
+    <string name="yesterday">เมื่อวาน</string>
+    <string name="you">คุณ</string>
+    <string name="cd_unread">ข้อความที่ยังไม่ได้อ่าน</string>
+
+    <string name="profile_title">โปรไฟล์</string>
+    <string name="profile_member_since">สมาชิกตั้งแต่ %1$s</string>
+    <string name="profile_edit">แก้ไขโปรไฟล์</string>
+    <string name="profile_logout">ออกจากระบบ</string>
+
+    <string name="settings_appearance">การปรากฏ</string>
+    <string name="settings_theme">ธีม</string>
+    <string name="theme_system">ระบบ</string>
+    <string name="theme_light">สว่าง</string>
+    <string name="theme_dark">มืด</string>
+    <string name="settings_dynamic_color">สีไดนามิก</string>
+    <string name="settings_dynamic_color_desc">ใช้สีจากวอลล์เปเปอร์ของคุณ</string>
+    <string name="settings_language">ภาษา</string>
+    <string name="language_system">ค่าเริ่มต้นของระบบ</string>
+    <string name="settings_account">บัญชี</string>
+    <string name="settings_change_password">เปลี่ยนรหัสผ่าน</string>
+    <string name="settings_about">เกี่ยวกับ</string>
+    <string name="settings_version">รุ่น %1$s</string>
+    <string name="password_current">รหัสผ่านปัจจุบัน</string>
+    <string name="password_new">รหัสผ่านใหม่</string>
+    <string name="password_changed">เปลี่ยนรหัสผ่านแล้ว</string>
+    <string name="auth_error">ลงชื่อเข้าใช้ไม่ได้ ตรวจสอบข้อมูลแล้วลองอีกครั้ง</string>
+    <string name="verify_sent">ส่งอีเมลยืนยันแล้ว ตรวจสอบกล่องจดหมายของคุณ</string>
+    <string name="profile_saved">บันทึกโปรไฟล์แล้ว</string>
+    <string name="save_failed">บันทึกไม่ได้ ลองอีกครั้ง</string>
+    <string name="avatar_changed">อัปเดตรูปแล้ว</string>
+    <string name="avatar_failed">อัปเดตรูปไม่ได้</string>
+    <string name="password_failed">เปลี่ยนรหัสผ่านไม่ได้</string>
+    <string name="api_omitted_sources">บางโฟลเดอร์มีรายการที่ยังไม่มีใน Yap จึงข้ามไป</string>
+</resources>

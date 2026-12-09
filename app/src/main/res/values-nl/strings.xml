@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_save">Opslaan</string>
+    <string name="action_retry">Opnieuw</string>
+    <string name="action_send">Verzenden</string>
+    <string name="action_done">Klaar</string>
+
+    <string name="auth_login_title">Welkom terug</string>
+    <string name="auth_register_title">Account aanmaken</string>
+    <string name="auth_subtitle">Log in met je gebruikersnaam en wachtwoord</string>
+    <string name="field_username">Gebruikersnaam</string>
+    <string name="field_password">Wachtwoord</string>
+    <string name="field_display_name">Weergavenaam</string>
+    <string name="hint_username">bijv. ali_92</string>
+    <string name="hint_password">Minstens 8 tekens</string>
+    <string name="hint_display_name">De naam die anderen zien</string>
+    <string name="action_login">Inloggen</string>
+    <string name="action_register">Registreren</string>
+    <string name="action_create_account">Account aanmaken</string>
+    <string name="action_have_account">Al een account? Inloggen</string>
+
+    <string name="error_invalid_username">Gebruik 3–20 tekens: a–z, 0–9 of _</string>
+    <string name="error_short_password">Het wachtwoord moet minstens 8 tekens hebben</string>
+    <string name="error_network">Kan de server niet bereiken. Controleer je verbinding.</string>
+    <string name="error_credentials">Onjuiste gebruikersnaam of wachtwoord</string>
+    <string name="error_username_taken">Deze gebruikersnaam is al in gebruik</string>
+    <string name="error_generic">Er is iets misgegaan</string>
+    <string name="error_user_not_found">Geen gebruiker met die gebruikersnaam</string>
+    <string name="error_missing_fields">Vul elk veld in</string>
+
+    <string name="chats_title">Chats</string>
+    <string name="settings_title">Instellingen</string>
+    <string name="action_search">Zoeken</string>
+    <string name="new_chat_title">Nieuwe chat</string>
+    <string name="search_username_hint">Zoeken op gebruikersnaam</string>
+    <string name="search_empty">Niemand gevonden</string>
+    <string name="chats_empty_title">Nog geen chats</string>
+    <string name="chats_empty_body">Vind iemand op gebruikersnaam en stuur het eerste bericht.</string>
+    <string name="btn_message">Bericht</string>
+
+    <string name="thread_typing">aan het typen…</string>
+    <string name="thread_online">online</string>
+    <string name="thread_offline">offline</string>
+    <string name="msg_hint">Bericht…</string>
+    <string name="msg_sending">Verzenden…</string>
+    <string name="msg_failed">Niet verzonden</string>
+    <string name="today">Vandaag</string>
+    <string name="yesterday">Gisteren</string>
+    <string name="you">Jij</string>
+    <string name="cd_unread">Ongelezen berichten</string>
+
+    <string name="profile_title">Profiel</string>
+    <string name="profile_member_since">Lid sinds %1$s</string>
+    <string name="profile_edit">Profiel bewerken</string>
+    <string name="profile_logout">Uitloggen</string>
+
+    <string name="settings_appearance">Weergave</string>
+    <string name="settings_theme">Thema</string>
+    <string name="theme_system">Systeem</string>
+    <string name="theme_light">Licht</string>
+    <string name="theme_dark">Donker</string>
+    <string name="settings_dynamic_color">Dynamische kleuren</string>
+    <string name="settings_dynamic_color_desc">Kleuren overnemen van je achtergrond</string>
+    <string name="settings_language">Taal</string>
+    <string name="language_system">Systeemstandaard</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_change_password">Wachtwoord wijzigen</string>
+    <string name="settings_about">Over</string>
+    <string name="settings_version">Versie %1$s</string>
+    <string name="password_current">Huidig wachtwoord</string>
+    <string name="password_new">Nieuw wachtwoord</string>
+    <string name="password_changed">Wachtwoord gewijzigd</string>
+    <string name="auth_error">Inloggen mislukt. Controleer je gegevens en probeer het opnieuw.</string>
+    <string name="verify_sent">Verificatie-e-mail verzonden. Controleer je inbox.</string>
+    <string name="profile_saved">Profiel opgeslagen</string>
+    <string name="save_failed">Opslaan mislukt. Probeer het opnieuw</string>
+    <string name="avatar_changed">Foto bijgewerkt</string>
+    <string name="avatar_failed">Foto kon niet worden bijgewerkt</string>
+    <string name="password_failed">Wachtwoord kon niet worden gewijzigd</string>
+    <string name="api_omitted_sources">Sommige mappen bevatten items die nog niet in Yap staan. Ze zijn overgeslagen.</string>
+</resources>

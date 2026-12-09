@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yap</string>
+
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_retry">Yeniden dene</string>
+    <string name="action_send">Gönder</string>
+    <string name="action_done">Bitti</string>
+
+    <string name="auth_login_title">Tekrar hoş geldiniz</string>
+    <string name="auth_register_title">Hesap oluştur</string>
+    <string name="auth_subtitle">Kullanıcı adın ve şifrenle giriş yap</string>
+    <string name="field_username">Kullanıcı adı</string>
+    <string name="field_password">Şifre</string>
+    <string name="field_display_name">Görünen ad</string>
+    <string name="hint_username">örn. ali_92</string>
+    <string name="hint_password">En az 8 karakter</string>
+    <string name="hint_display_name">Diğerlerinin göreceği ad</string>
+    <string name="action_login">Giriş yap</string>
+    <string name="action_register">Kayıt ol</string>
+    <string name="action_create_account">Hesap oluştur</string>
+    <string name="action_have_account">Zaten hesabın var mı? Giriş yap</string>
+
+    <string name="error_invalid_username">3–20 karakter kullanın: a–z, 0–9 veya _</string>
+    <string name="error_short_password">Şifre en az 8 karakter olmalı</string>
+    <string name="error_network">Sunucuya ulaşılamıyor. Bağlantını kontrol et.</string>
+    <string name="error_credentials">Kullanıcı adı veya şifre hatalı</string>
+    <string name="error_username_taken">Bu kullanıcı adı alınmış</string>
+    <string name="error_generic">Bir şeyler ters gitti</string>
+    <string name="error_user_not_found">Bu kullanıcı adına sahip bir kullanıcı yok</string>
+    <string name="error_missing_fields">Her alanı doldur</string>
+
+    <string name="chats_title">Sohbetler</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="action_search">Ara</string>
+    <string name="new_chat_title">Yeni sohbet</string>
+    <string name="search_username_hint">Kullanıcı adıyla ara</string>
+    <string name="search_empty">Kimse bulunamadı</string>
+    <string name="chats_empty_title">Henüz sohbet yok</string>
+    <string name="chats_empty_body">Birini kullanıcı adıyla bul ve ilk mesajı gönder.</string>
+    <string name="btn_message">Mesaj</string>
+
+    <string name="thread_typing">yazıyor…</string>
+    <string name="thread_online">çevrimiçi</string>
+    <string name="thread_offline">çevrimdışı</string>
+    <string name="msg_hint">Mesaj…</string>
+    <string name="msg_sending">Gönderiliyor…</string>
+    <string name="msg_failed">Gönderilmedi</string>
+    <string name="today">Bugün</string>
+    <string name="yesterday">Dün</string>
+    <string name="you">Sen</string>
+    <string name="cd_unread">Okunmamış mesajlar</string>
+
+    <string name="profile_title">Profil</string>
+    <string name="profile_member_since">Üyelik tarihi %1$s</string>
+    <string name="profile_edit">Profili düzenle</string>
+    <string name="profile_logout">Çıkış yap</string>
+
+    <string name="settings_appearance">Görünüm</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="settings_dynamic_color">Dinamik renk</string>
+    <string name="settings_dynamic_color_desc">Duvar kâğıdından renk al</string>
+    <string name="settings_language">Dil</string>
+    <string name="language_system">Sistem varsayılanı</string>
+    <string name="settings_account">Hesap</string>
+    <string name="settings_change_password">Şifreyi değiştir</string>
+    <string name="settings_about">Hakkında</string>
+    <string name="settings_version">Sürüm %1$s</string>
+    <string name="password_current">Mevcut şifre</string>
+    <string name="password_new">Yeni şifre</string>
+    <string name="password_changed">Şifre değiştirildi</string>
+    <string name="auth_error">Giriş yapılamadı. Bilgilerini kontrol edip tekrar dene.</string>
+    <string name="verify_sent">Doğrulama e-postası gönderildi. Gelen kutunu kontrol et.</string>
+    <string name="profile_saved">Profil kaydedildi</string>
+    <string name="save_failed">Kaydedilemedi. Tekrar dene</string>
+    <string name="avatar_changed">Fotoğraf güncellendi</string>
+    <string name="avatar_failed">Fotoğraf güncellenemedi</string>
+    <string name="password_failed">Şifre değiştirilemedi</string>
+    <string name="api_omitted_sources">Bazı klasörlerde Yap’ta henüz olmayan öğeler vardı. Atlandı.</string>
+</resources>
