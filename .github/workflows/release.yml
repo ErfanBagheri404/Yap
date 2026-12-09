@@ -93,6 +93,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.YAP_KEY_PASSWORD }}
         run: |
           set -euo pipefail
+          chmod +x gradlew
           export YAP_BASE_URL="$BASE_URL"
           export YAP_VERSION_NAME="$VERSION_NAME"
           export YAP_VERSION_CODE="$VERSION_CODE"
